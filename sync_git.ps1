@@ -2,7 +2,8 @@ param(
     [string]$message = "Update project files and experiments"
 )
 
-Write-Host "Syncing repository to GitHub..." -ForegroundColor Cyan
+Set-Location $PSScriptRoot
+Write-Host "Syncing repository to GitHub from $PSScriptRoot..." -ForegroundColor Cyan
 git add .
 $status = git status --porcelain
 if ($status) {

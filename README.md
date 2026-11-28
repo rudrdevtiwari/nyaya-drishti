@@ -1,11 +1,11 @@
-# Multi-Task Legal Judgment Prediction System for Indian Courts (MT-ILJP)
+# NyayaNet: Multi-Task Legal Judgment Prediction System for Indian Courts
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![Transformers](https://img.shields.io/badge/%F0%9F%A4%97%20Transformers-4.35+-yellow.svg)](https://huggingface.co/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-An end-to-end Multi-Task Natural Language Processing system for Indian criminal court judgments using **InLegalBERT**, hierarchical document chunking, explainable rationale extraction, and precedent retrieval.
+**NyayaNet** (*Nyaya* = Justice / Logic) is an end-to-end Multi-Task Natural Language Processing system for Indian criminal court jurisprudence using **InLegalBERT**, hierarchical document chunking, explainable rationale extraction, and precedent retrieval.
 
 ---
 
