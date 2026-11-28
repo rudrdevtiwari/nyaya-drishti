@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# PyTorch checkpoints and model weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/
+models/
+output/
+wandb/
+
+# Data
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+data/processed/*.jsonl
+!data/sample_cases.json
+
+# FAISS indexes
+*.index
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

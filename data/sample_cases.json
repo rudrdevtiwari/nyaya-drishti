@@ -1,0 +1,52 @@
+[
+  {
+    "id": "SC_1998_CRI_421",
+    "court": "Supreme Court of India",
+    "case_title": "State of Maharashtra v. Damu Gopinath",
+    "facts": "The prosecution case is that on the evening of 12th April 1995, the victim was returning home from the village market. The accused persons, armed with iron rods and lathis, intercepted the victim near the culvert. Witnesses PW-2 and PW-3 testified that accused No. 1 struck the victim repeatedly on the head while accused No. 2 held him down. The medical officer PW-4 observed multiple skull fractures and contusions caused by blunt weapons. The defense argued that there was total darkness at the time of the occurrence and identification of the accused was doubtful. However, recovery of the blood-stained iron rod was made pursuant to the disclosure statement under Section 27 of the Evidence Act.",
+    "outcome": 0,
+    "sections": ["302", "34", "323"],
+    "punishment_bucket": 3,
+    "year": 1998
+  },
+  {
+    "id": "SC_2004_CRI_118",
+    "court": "Supreme Court of India",
+    "case_title": "Ramesh Kumar v. State of Chhattisgarh",
+    "facts": "The appellant was married to the deceased Seema in the year 1992. It was alleged that the appellant and his family persistently subjected the deceased to mental and physical cruelty demanding a television set and a motorcycle. The deceased sustained 85% burn injuries inside the matrimonial home within seven years of marriage. A dying declaration was recorded by the Executive Magistrate PW-6, wherein the deceased stated that she caught fire accidentally while cooking on a stove and that the husband tried to extinguish the fire. The high court had reversed the trial court's acquittal.",
+    "outcome": 1,
+    "sections": ["304B", "498A"],
+    "punishment_bucket": 2,
+    "year": 2004
+  },
+  {
+    "id": "SC_2011_CRI_889",
+    "court": "Supreme Court of India",
+    "case_title": "Suresh Chandra v. State of Uttar Pradesh",
+    "facts": "The informant alleged that the accused approached him with an agreement to sell agricultural land situated in Tehsil Sadar. The accused collected an advance consideration of Rs. 15,00,000 by issuing fraudulent title deeds and misrepresenting himself as the sole surviving legal heir. Subsequent inquiries revealed that the land had already been mortgaged to a state bank and auction proceedings were pending. The appellant argued that this was purely a dispute of a civil nature arising out of a contractual breach and criminal prosecution was an abuse of process.",
+    "outcome": 1,
+    "sections": ["420", "406", "506"],
+    "punishment_bucket": 1,
+    "year": 2011
+  },
+  {
+    "id": "SC_2017_CRI_312",
+    "court": "Supreme Court of India",
+    "case_title": "Mukesh Kumar v. State of NCT of Delhi",
+    "facts": "The complainant was returning home from a bank branch carrying cash withdrawn for business purposes. Near the metro station, two motorcycle-borne assailants intercepted him at gunpoint, threatened him with dire consequences, snatched the bag containing cash, and fled the scene. Fingerprint traces recovered from the abandoned two-wheeler matched the accused who was arrested three days later. The prosecution relied upon identification during Test Identification Parade (TIP).",
+    "outcome": 0,
+    "sections": ["392", "395"],
+    "punishment_bucket": 2,
+    "year": 2017
+  },
+  {
+    "id": "SC_2020_CRI_504",
+    "court": "Supreme Court of India",
+    "case_title": "Kailash v. State of Rajasthan",
+    "facts": "An altercation erupted over the diversion of irrigation water between neighboring farm owners. The appellant in the heat of passion struck the victim with a wooden stick on the arm causing a simple hairline fracture. The doctor certified that the injury was not dangerous to life and did not affect any vital organ. The defense pleaded the right of private defense of property and pointed out that there was no premeditation or intention to cause grievous bodily harm.",
+    "outcome": 1,
+    "sections": ["323", "324", "504"],
+    "punishment_bucket": 1,
+    "year": 2020
+  }
+]
