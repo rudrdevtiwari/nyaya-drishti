@@ -851,10 +851,13 @@ The appellant argues failure of identification and lack of motive...`;
                     </div>
                   </div>
 
-                  {/* 2. Key Findings Grid (Animates In Second) */}
-                  <div key={`grid-${analysisSeq}`} className="grid grid-cols-1 sm:grid-cols-2 gap-3 animate-fade-in-2">
-                    {/* Applicable Sections Card */}
-                    <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2">
+                  {/* 2. Key Findings Grid - Each Card Animates Individually */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {/* Block 2: Applicable Sections Card */}
+                    <div
+                      key={`sec-card-${analysisSeq}`}
+                      className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2 animate-block-2 hover:border-blue-300 transition-colors"
+                    >
                       <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         <BookOpen className="w-4 h-4 text-blue-600" />
                         <span>Applicable IPC Sections</span>
@@ -872,8 +875,11 @@ The appellant argues failure of identification and lack of motive...`;
                       </div>
                     </div>
 
-                    {/* Sentencing Duration Card */}
-                    <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2">
+                    {/* Block 3: Sentencing Duration Card */}
+                    <div
+                      key={`pun-card-${analysisSeq}`}
+                      className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2 animate-block-3 hover:border-amber-300 transition-colors"
+                    >
                       <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         <Clock className="w-4 h-4 text-amber-600" />
                         <span>Estimated Punishment</span>
@@ -889,8 +895,8 @@ The appellant argues failure of identification and lack of motive...`;
                     </div>
                   </div>
 
-                  {/* 3. Deep Dive Tabs (Animates In Third) */}
-                  <div key={`deepdive-${analysisSeq}`} className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden animate-fade-in-3">
+                  {/* Block 4: Deep Dive Tabs Container */}
+                  <div key={`deepdive-${analysisSeq}`} className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden animate-block-4">
                     {/* Clean Tabs Header */}
                     <div className="flex border-b border-slate-200 bg-slate-50/70 px-3 overflow-x-auto">
                       {[
@@ -926,10 +932,11 @@ The appellant argues failure of identification and lack of motive...`;
                           <p className="text-xs text-slate-500">
                             Sentences whose presence produced the largest impact on the decision (leave-one-out importance):
                           </p>
-                          {result.rationales?.map((r) => (
+                          {result.rationales?.map((r, idx) => (
                             <div
-                              key={r.rank}
-                              className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5"
+                              key={`${analysisSeq}-${r.rank}`}
+                              className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5 animate-block-item hover:bg-slate-50 transition-colors"
+                              style={{ animationDelay: `${0.95 + idx * 0.16}s` }}
                             >
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded text-[11px]">
@@ -955,8 +962,9 @@ The appellant argues failure of identification and lack of motive...`;
                           </p>
                           {result.similar_cases?.map((c, idx) => (
                             <div
-                              key={c.id || idx}
-                              className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5"
+                              key={`${analysisSeq}-${c.id || idx}`}
+                              className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5 animate-block-item hover:bg-slate-50 transition-colors"
+                              style={{ animationDelay: `${0.95 + idx * 0.16}s` }}
                             >
                               <div className="flex items-center justify-between">
                                 <span className="font-bold text-xs sm:text-sm text-slate-900">
@@ -987,11 +995,19 @@ The appellant argues failure of identification and lack of motive...`;
                       {/* Leakage Audit Tab */}
                       {activeTab === "leakage" && (
                         <div className="space-y-3">
-                          <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg flex items-center gap-2">
+                          <div
+                            key={`leak-banner-${analysisSeq}`}
+                            className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg flex items-center gap-2 animate-block-item"
+                            style={{ animationDelay: "0.95s" }}
+                          >
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                             <span>Concluding disposition text was stripped so the model predicts strictly from facts.</span>
                           </div>
-                          <div className="border border-slate-200 rounded-lg p-3 bg-slate-50 text-xs font-mono text-slate-800 whitespace-pre-wrap max-h-48 overflow-y-auto">
+                          <div
+                            key={`leak-text-${analysisSeq}`}
+                            className="border border-slate-200 rounded-lg p-3 bg-slate-50 text-xs font-mono text-slate-800 whitespace-pre-wrap max-h-48 overflow-y-auto animate-block-item"
+                            style={{ animationDelay: "1.1s" }}
+                          >
                             {result.cleaned_facts}
                           </div>
                         </div>
