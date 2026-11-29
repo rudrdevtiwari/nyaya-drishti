@@ -131,4 +131,6 @@ with gr.Blocks(theme=theme, title="Nyaya Drishti | Indian Legal Judgment Predict
     )
 
 if __name__ == "__main__":
-    demo.launch()
+    import sys
+    share_flag = "--share" in sys.argv
+    demo.launch(server_name="127.0.0.1", server_port=7860, share=share_flag)
