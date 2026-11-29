@@ -267,19 +267,19 @@ export default function App() {
 
       {/* VIEW 1: LANDING PAGE */}
       {activeView === "landing" && (
-        <div className="flex-1 space-y-16 pb-16 bg-grid-pattern">
-          {/* Hero Section with Watermark Wallpaper */}
-          <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-[#F8FAFC] border-b border-slate-200/80 pt-16 pb-20 px-4 sm:px-6 lg:px-8">
-            {/* Watermark Logo Wallpaper */}
-            <div className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden">
-              <img
-                src="/logo.jpg"
-                alt=""
-                className="w-[480px] sm:w-[600px] lg:w-[680px] max-w-none object-contain opacity-[0.06] mix-blend-multiply"
-              />
-            </div>
+        <div className="relative flex-1 space-y-16 pb-20 overflow-hidden">
+          {/* Whole-page unified watermark wallpaper */}
+          <div className="fixed inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden z-0">
+            <img
+              src="/logo.jpg"
+              alt=""
+              className="w-[520px] sm:w-[700px] lg:w-[840px] max-w-none object-contain opacity-[0.05] mix-blend-multiply"
+            />
+          </div>
 
-            <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+          {/* Hero Section */}
+          <section className="relative z-10 pt-16 pb-6 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-4xl mx-auto text-center space-y-6">
               <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
                 Neural Legal Judgment Prediction & Precedent Search for Indian Courts
               </h1>
@@ -297,20 +297,20 @@ export default function App() {
               </div>
 
               {/* Key Highlights Strip */}
-              <div className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-left">
-                <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs">
+              <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-left">
+                <div className="bg-white/90 backdrop-blur-xs border border-slate-200/90 p-4 rounded-xl shadow-xs">
                   <div className="text-2xl font-bold text-slate-900 font-mono">34,816</div>
                   <div className="text-xs text-slate-500 mt-0.5">Indian Judgments Corpus</div>
                 </div>
-                <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs">
+                <div className="bg-white/90 backdrop-blur-xs border border-slate-200/90 p-4 rounded-xl shadow-xs">
                   <div className="text-2xl font-bold text-blue-600 font-mono">3 Heads</div>
                   <div className="text-xs text-slate-500 mt-0.5">Joint Multi-Task Learning</div>
                 </div>
-                <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs">
+                <div className="bg-white/90 backdrop-blur-xs border border-slate-200/90 p-4 rounded-xl shadow-xs">
                   <div className="text-2xl font-bold text-slate-900 font-mono">512 Tok</div>
                   <div className="text-xs text-slate-500 mt-0.5">Hierarchical Chunk Pooling</div>
                 </div>
-                <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs">
+                <div className="bg-white/90 backdrop-blur-xs border border-slate-200/90 p-4 rounded-xl shadow-xs">
                   <div className="text-2xl font-bold text-emerald-600 font-mono">100%</div>
                   <div className="text-xs text-slate-500 mt-0.5">Leakage Shield Stripping</div>
                 </div>
@@ -319,7 +319,7 @@ export default function App() {
           </section>
 
           {/* Core Capabilities Section */}
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div className="text-center space-y-1.5 max-w-xl mx-auto">
               <span className="text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 border border-blue-200 px-3 py-0.5 rounded-full">
                 System Pillars
@@ -331,7 +331,7 @@ export default function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Pillar 1 */}
-              <div className="bg-white border border-slate-200 border-t-2 border-t-blue-500 rounded-xl p-4 shadow-xs hover:border-blue-400 hover:shadow-sm transition-all space-y-2.5">
+              <div className="bg-white/90 backdrop-blur-xs border border-slate-200 rounded-xl p-4 shadow-xs hover:border-blue-400 transition-colors space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="h-9 w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
                     <Layers className="w-4 h-4" />
@@ -347,7 +347,7 @@ export default function App() {
               </div>
 
               {/* Pillar 2 */}
-              <div className="bg-white border border-slate-200 border-t-2 border-t-emerald-500 rounded-xl p-4 shadow-xs hover:border-emerald-400 hover:shadow-sm transition-all space-y-2.5">
+              <div className="bg-white/90 backdrop-blur-xs border border-slate-200 rounded-xl p-4 shadow-xs hover:border-emerald-400 transition-colors space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="h-9 w-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
                     <ShieldCheck className="w-4 h-4" />
@@ -363,7 +363,7 @@ export default function App() {
               </div>
 
               {/* Pillar 3 */}
-              <div className="bg-white border border-slate-200 border-t-2 border-t-purple-500 rounded-xl p-4 shadow-xs hover:border-purple-400 hover:shadow-sm transition-all space-y-2.5">
+              <div className="bg-white/90 backdrop-blur-xs border border-slate-200 rounded-xl p-4 shadow-xs hover:border-purple-400 transition-colors space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="h-9 w-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
                     <Sparkles className="w-4 h-4" />
@@ -379,7 +379,7 @@ export default function App() {
               </div>
 
               {/* Pillar 4 */}
-              <div className="bg-white border border-slate-200 border-t-2 border-t-amber-500 rounded-xl p-4 shadow-xs hover:border-amber-400 hover:shadow-sm transition-all space-y-2.5">
+              <div className="bg-white/90 backdrop-blur-xs border border-slate-200 rounded-xl p-4 shadow-xs hover:border-amber-400 transition-colors space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="h-9 w-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
                     <Search className="w-4 h-4" />
@@ -397,17 +397,8 @@ export default function App() {
           </section>
 
           {/* Workflow Steps */}
-          <section className="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8 pb-10 rounded-2xl border border-slate-200/80 bg-white/70 backdrop-blur-xs shadow-xs">
-            {/* Watermark Logo Wallpaper */}
-            <div className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden">
-              <img
-                src="/logo.jpg"
-                alt=""
-                className="w-[440px] sm:w-[540px] max-w-none object-contain opacity-[0.05] mix-blend-multiply"
-              />
-            </div>
-
-            <div className="relative z-10 text-center space-y-2 max-w-2xl mx-auto">
+          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-4 pb-4">
+            <div className="text-center space-y-2 max-w-2xl mx-auto">
               <span className="text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
                 How The Pipeline Works
               </span>
@@ -416,8 +407,8 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="p-5 rounded-xl border border-slate-200 border-t-2 border-t-blue-500 bg-white shadow-xs hover:shadow-sm transition-all space-y-2">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="p-5 rounded-xl border border-slate-200 bg-white/90 backdrop-blur-xs shadow-xs space-y-2">
                 <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                   Step 01
                 </span>
@@ -427,7 +418,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-xl border border-slate-200 border-t-2 border-t-blue-500 bg-white shadow-xs hover:shadow-sm transition-all space-y-2">
+              <div className="p-5 rounded-xl border border-slate-200 bg-white/90 backdrop-blur-xs shadow-xs space-y-2">
                 <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                   Step 02
                 </span>
@@ -437,7 +428,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-xl border border-slate-200 border-t-2 border-t-blue-500 bg-white shadow-xs hover:shadow-sm transition-all space-y-2">
+              <div className="p-5 rounded-xl border border-slate-200 bg-white/90 backdrop-blur-xs shadow-xs space-y-2">
                 <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                   Step 03
                 </span>
@@ -448,7 +439,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="relative z-10 text-center pt-2">
+            <div className="text-center pt-2">
               <button
                 onClick={() => setActiveView("workspace")}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/20 active:scale-[0.98] transition-all"
