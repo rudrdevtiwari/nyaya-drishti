@@ -491,17 +491,6 @@ The appellant argues failure of identification and lack of motive...`;
                 </p>
               </div>
             </div>
-
-            <div className="text-center pt-2">
-              <button
-                onClick={() => setActiveView("workspace")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/20 active:scale-[0.98] transition-all"
-              >
-                <Gavel className="w-4 h-4" />
-                <span>Launch Live Case Analyzer</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
           </section>
 
           {/* Project Author & Connect Section */}
