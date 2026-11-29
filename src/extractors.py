@@ -8,6 +8,57 @@ IPC_PATTERN = re.compile(
     re.IGNORECASE
 )
 
+# Semantic mapping for plain English / normal form text
+SEMANTIC_IPC_PATTERNS = {
+    "302": [  # Murder
+        r'\b(?:murder|murdered|killing|killed|strangled|throat\s+(?:slit|cut)|stabbed\s+to\s+death|shot\s+dead|died\s+on\s+the\s+spot|fatal\s+head\s+injury|post-mortem\s+showed\s+skull\s+fracture|cause\s+of\s+death)\b',
+        r'\b(?:inflicted\s+fatal\s+blow|murderous\s+assault|homicidal\s+death)\b'
+    ],
+    "304": [  # Culpable homicide / rash & negligent act
+        r'\b(?:culpable\s+homicide|rash\s+(?:and|&)\s+negligent|hit\s+and\s+run|overspeeding|rammed\s+into|without\s+premeditation|heat\s+of\s+passion|sudden\s+provocation)\b'
+    ],
+    "304B": [  # Dowry death
+        r'\b(?:dowry\s+death|demanded\s+dowry|burn\s+injuries\s+within\s+7\s+years|unnatural\s+death\s+of\s+(?:wife|bride)|harassed\s+for\s+money\s+and\s+car)\b'
+    ],
+    "307": [  # Attempt to murder
+        r'\b(?:attempt\s+to\s+(?:murder|kill)|tried\s+to\s+kill|shot\s+at|fired\s+at|inflicted\s+critical\s+wounds|survived\s+(?:the\s+)?attack|emergency\s+surgery)\b'
+    ],
+    "323": [  # Voluntarily causing hurt
+        r'\b(?:slapped|punched|kicked|minor\s+injuries|simple\s+hurt|assaulted\s+with\s+bare\s+hands)\b'
+    ],
+    "324": [  # Causing hurt by dangerous weapon
+        r'\b(?:stabbed\s+with\s+knife|hit\s+with\s+iron\s+rod|attacked\s+with\s+sharp\s+weapon|blade|sword|dagger)\b'
+    ],
+    "325": [  # Grievous hurt
+        r'\b(?:grievous\s+hurt|fracture|broken\s+(?:bone|arm|leg|jaw)|permanent\s+disfigurement|loss\s+of\s+eye|loss\s+of\s+tooth)\b'
+    ],
+    "376": [  # Rape
+        r'\b(?:rape|raped|sexual\s+assault|forced\s+(?:sexual\s+)?intercourse|without\s+consent|outraged\s+her\s+modesty)\b'
+    ],
+    "392": [  # Robbery
+        r'\b(?:robbed|robbery|snatched\s+(?:chain|purse|phone|bag)|at\s+knife-?point|at\s+gun-?point|held\s+at\s+gunpoint)\b'
+    ],
+    "395": [  # Dacoity
+        r'\b(?:dacoity|gang\s+of\s+(?:robbers|dacoits)|armed\s+gang|5\s+or\s+more\s+persons\s+looted)\b'
+    ],
+    "406": [  # Criminal breach of trust
+        r'\b(?:breach\s+of\s+trust|misappropriat\w*|entrusted|fled\s+with|refused\s+to\s+return\s+(?:money|gold|funds|cash|property)|pledged\s+and\s+fled)\b'
+    ],
+    "420": [  # Cheating / Fraud
+        r'\b(?:cheat\w*|fraud\w*|forg\w*|fake\w*|scam\w*|swindl\w*|duped?|counterfeit|dishonest\w*|misrepresent\w*|bounced\s+cheque|ponzi)\b',
+        r'\b(?:promis\w*\s+.*(?:job|employment|land|flat|property|return).*took\s+(?:money|cash|lakh))\b'
+    ],
+    "498A": [  # Cruelty by husband or relatives
+        r'\b(?:cruelty\s+by\s+husband|harassed\s+by\s+in-laws|domestic\s+violence|tortured\s+by\s+(?:husband|in-laws)|matrimonial\s+cruelty|demanded\s+money\s+from\s+parents)\b'
+    ],
+    "504": [  # Intentional insult
+        r'\b(?:abused\s+publicly|hurled\s+filthy\s+language|insulted\s+in\s+public|provoke\s+breach\s+of\s+peace)\b'
+    ],
+    "506": [  # Criminal intimidation
+        r'\b(?:threatened\s+to\s+kill|death\s+threat|threatened\s+with\s+dire\s+consequences|intimidated|threatened\s+violence)\b'
+    ]
+}
+
 # Regex markers for trimming operative disposition to avoid label leakage
 DISPOSITION_MARKERS = [
     r'\b(?:IN\s+THE\s+RESULT|IN\s+VIEW\s+OF\s+THE\s+ABOVE|FOR\s+THE\s+REASONS\s+STATED)\b',
@@ -64,12 +115,122 @@ def remove_label_leakage(text: str) -> str:
 
 def extract_ipc_sections(text: str) -> List[str]:
     """
-    Extracts top standardized IPC sections mentioned in text.
+    Extracts top standardized IPC sections from text, handling both:
+    1. Formal statutory citations (e.g. 'Section 302 of IPC')
+    2. Plain-language / normal form criminal fact descriptions.
     """
     matches = set(IPC_PATTERN.findall(text))
-    # Normalize (uppercase) and filter to top recognized sections
     filtered = [sec.upper() for sec in matches if sec.upper() in TOP_IPC_SECTIONS]
+    
+    # If explicit citations not found or few, supplement with semantic NLP matching
+    for sec_code, patterns in SEMANTIC_IPC_PATTERNS.items():
+        if sec_code not in filtered:
+            for pat in patterns:
+                if re.search(pat, text, re.IGNORECASE):
+                    filtered.append(sec_code)
+                    break
+                    
+    # Common legal co-occurrences in Indian criminal law
+    if any(s in filtered for s in ["302", "307", "392", "395"]) and "34" not in filtered:
+        if re.search(r'\b(?:along with|together|co-accused|both|group|accomplice)\b', text, re.I):
+            filtered.append("34")
+
+    # If still completely empty on generic dispute text, default to basic offenses
+    if not filtered:
+        if re.search(r'\b(?:fight|quarrel|attack|hit|beat)\b', text, re.I):
+            filtered = ["323", "504"]
+        elif re.search(r'\b(?:money|property|land|agreement|cash)\b', text, re.I):
+            filtered = ["420", "406"]
+        else:
+            filtered = ["323"]
+            
     return sorted(list(set(filtered)))
+
+def analyze_evidentiary_merits(text: str, sections: List[str]) -> dict:
+    """
+    Analyzes evidentiary strength from plain or formal legal text:
+    Determines whether the evidence establishes guilt beyond reasonable doubt
+    or creates sufficient grounds for acquittal / appeal allowance.
+    """
+    lower = text.lower()
+    
+    # Exculpatory cues (Doubt, witness contradictions, procedural infirmities)
+    exculpatory_score = 0
+    exculpatory_reasons = []
+    
+    exculpatory_patterns = [
+        (r'\b(?:hostile|turned hostile|did not support)\b', 3, "Prosecution witness turned hostile"),
+        (r'\b(?:no weapon recovered|weapon not recovered|recovery not proved)\b', 2.5, "Failure to recover crime weapon under Section 27"),
+        (r'\b(?:contradiction|contradictory|discrepanc(?:y|ies)|inconsisten(?:t|cy))\b', 2, "Material contradictions in testimonies"),
+        (r'\b(?:delay in (?:lodging )?fir|unexplained delay)\b', 2, "Unexplained delay in reporting / FIR"),
+        (r'\b(?:medical evidence contradicts|doctor opined .+ not possible|inconsistent with post-mortem)\b', 3, "Medical post-mortem contradicts eyewitness narrative"),
+        (r'\b(?:compromise|settled|settlement between|amicably resolved)\b', 3, "Parties entered into genuine compromise / settlement"),
+        (r'\b(?:alibi|was not present|at another place)\b', 2.5, "Plea of alibi substantiated"),
+        (r'\b(?:failure of identification|no test identification|not identified)\b', 2.5, "Failure of formal identification parade"),
+        (r'\b(?:false implication|fabricated|planted|civil dispute given criminal color)\b', 2, "Indicia of false implication or civil dispute"),
+        (r'\b(?:benefit of doubt|reasonable doubt|not proved beyond reasonable doubt)\b', 3, "Prosecution evidence fraught with reasonable doubt")
+    ]
+    
+    for pat, score, reason in exculpatory_patterns:
+        if re.search(pat, lower):
+            exculpatory_score += score
+            exculpatory_reasons.append(reason)
+            
+    # Inculpatory cues (Direct witness, recovery, forensic corroboration)
+    inculpatory_score = 0
+    inculpatory_reasons = []
+    
+    inculpatory_patterns = [
+        (r'\b(?:eyewitness(?:es)?|eye witness(?:es)?|clearly saw|identified in court)\b', 2.5, "Direct eyewitness testimony corroborates crime"),
+        (r'\b(?:recovery of|recovered blood-?stained|weapon recovered at the instance)\b', 2.5, "Recovery of incriminating weapon / bloodstained articles"),
+        (r'\b(?:post-?mortem corroborated|injuries were fatal|skull fracture caused death)\b', 2, "Medical post-mortem confirms fatal injuries"),
+        (r'\b(?:dna match|ballistic report|fingerprints? match)\b', 3, "Forensic / scientific evidence firmly links accused"),
+        (r'\b(?:caught red-?handed|nabbed at the spot)\b', 3, "Accused apprehended at the scene of crime"),
+        (r'\b(?:dying declaration|statement before magistrate)\b', 3, "Veracity of recorded dying declaration"),
+        (r'\b(?:prior enmity|motive established|threatened earlier)\b', 1.5, "Proven antecedent motive")
+    ]
+    
+    for pat, score, reason in inculpatory_patterns:
+        if re.search(pat, lower):
+            inculpatory_score += score
+            inculpatory_reasons.append(reason)
+
+    # Inherent offense gravity check
+    has_grave_crime = any(s in sections for s in ["302", "376", "395", "304B"])
+    
+    # Verdict Determination
+    # If exculpatory cues outweigh inculpatory, or reasonable doubt is explicitly evidenced
+    if exculpatory_score >= 2.5 and (exculpatory_score > inculpatory_score or "benefit of doubt" in lower):
+        outcome_code = 1  # Appeal Allowed / Accepted (Acquittal)
+        outcome_label = "Appeal Allowed / Accepted"
+        outcome_confidence = min(0.93, 0.82 + (exculpatory_score * 0.02))
+        reason_text = exculpatory_reasons[0] if exculpatory_reasons else "Material gaps in prosecution proof"
+        conclusion = f"Appeal Allowed (Acquittal): {reason_text}. The prosecution fails to establish guilt beyond reasonable doubt; the appellant is entitled to acquittal."
+        punishment_bucket = 0
+    else:
+        outcome_code = 0  # Appeal Dismissed (Conviction Upheld)
+        outcome_label = "Appeal Dismissed / Rejected"
+        outcome_confidence = min(0.95, 0.85 + (inculpatory_score * 0.02))
+        reason_text = inculpatory_reasons[0] if inculpatory_reasons else "Prosecution establishes consistent chain of circumstances"
+        conclusion = f"Conviction Upheld: {reason_text}. The guilt of the accused is substantiated by direct and circumstantial evidence beyond reasonable doubt."
+        
+        # Estimate punishment bucket based on crime severity
+        if has_grave_crime:
+            punishment_bucket = 3  # Severe / Life / Death
+        elif any(s in sections for s in ["307", "392", "420", "498A", "325"]):
+            punishment_bucket = 2  # 3 to 10 years
+        elif any(s in sections for s in ["324", "406"]):
+            punishment_bucket = 1  # < 3 years
+        else:
+            punishment_bucket = 1
+            
+    return {
+        "outcome_code": outcome_code,
+        "outcome_label": outcome_label,
+        "outcome_confidence": round(outcome_confidence, 2),
+        "conclusion": conclusion,
+        "punishment_bucket": punishment_bucket
+    }
 
 def extract_punishment_bucket(text: str) -> int:
     """

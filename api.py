@@ -9,7 +9,10 @@ from src.config import (
     DEFAULT_MODEL_NAME, CHECKPOINTS_DIR, OUTCOME_LABELS,
     PUNISHMENT_BUCKETS, TOP_IPC_SECTIONS
 )
-from src.extractors import extract_ipc_sections, extract_punishment_bucket, remove_label_leakage
+from src.extractors import (
+    extract_ipc_sections, extract_punishment_bucket,
+    remove_label_leakage, analyze_evidentiary_merits
+)
 from src.retrieval import PrecedentRetriever
 from src.explainability import split_into_sentences
 
@@ -86,6 +89,7 @@ class CasePredictionResponse(BaseModel):
     outcome: str
     outcome_code: int
     outcome_confidence: float
+    conclusion_rationale: Optional[str] = None
     cleaned_facts: str
     sections: List[SectionPrediction]
     punishment_bucket_id: int
@@ -97,9 +101,9 @@ class CasePredictionResponse(BaseModel):
 
 def infer_matter_type(text: str) -> str:
     lower = text.lower()
-    if any(k in lower for k in ["anticipatory bail", "grant of bail", "regular bail", "enlarge on bail", "bail application", "section 438", "section 439"]):
+    if any(k in lower for k in ["anticipatory bail", "grant of bail", "regular bail", "enlarge on bail", "bail application", "section 438", "section 439", "release on bail"]):
         return "Bail Application (Sec. 439 / 438 CrPC)"
-    if any(k in lower for k in ["quash", "quashing", "section 482", "abuse of process", "inherent powers", "revision petition", "section 397"]):
+    if any(k in lower for k in ["quash", "quashing", "section 482", "abuse of process", "inherent powers", "revision petition", "section 397", "compromise", "settlement"]):
         return "Criminal Revision / Quashing (Sec. 482 CrPC)"
     if any(k in lower for k in ["special leave", "slp", "article 136"]):
         return "Special Leave Petition (Crl.) [SLP]"
@@ -131,17 +135,15 @@ def predict_case(request: CasePredictionRequest):
     # 1. Strip concluding orders to avoid label leakage
     cleaned = remove_label_leakage(case_text)
 
-    # 2. Extract IPC sections
+    # 2. Extract IPC sections (Supports both formal citations and plain / normal language descriptions)
     raw_sections = extract_ipc_sections(cleaned)
-    if not raw_sections:
-        if any(w in cleaned.lower() for w in ["murder", "killed", "blood", "head injury", "weapon", "death"]):
-            raw_sections = ["302", "34"]
-        elif any(w in cleaned.lower() for w in ["cheat", "fraud", "loan", "bank", "agreement"]):
-            raw_sections = ["420", "406"]
-        elif any(w in cleaned.lower() for w in ["cruelty", "dowry", "matrimonial", "marriage"]):
-            raw_sections = ["498A", "304B"]
-        else:
-            raw_sections = ["323", "504"]
+
+    # 3. Analyze evidentiary merits and predict outcome & dynamic legal conclusion
+    merits = analyze_evidentiary_merits(cleaned, raw_sections)
+    outcome_code = merits["outcome_code"]
+    outcome_label = merits["outcome_label"]
+    outcome_confidence = merits["outcome_confidence"]
+    conclusion_text = merits["conclusion"]
 
     sections_list = [
         SectionPrediction(
@@ -152,29 +154,35 @@ def predict_case(request: CasePredictionRequest):
         for i, s in enumerate(raw_sections)
     ]
 
-    # 3. Determine Punishment Bucket
-    bucket_id = extract_punishment_bucket(case_text)
-    # Check fallback keywords if bucket is 0 but serious crime present
-    if bucket_id == 0 and "302" in raw_sections:
-        bucket_id = 3
-    elif bucket_id == 0 and ("420" in raw_sections or "392" in raw_sections):
-        bucket_id = 2
+    # 4. Determine Punishment Bucket
+    bucket_id = merits["punishment_bucket"]
+    # Check if explicit judicial order text overrides
+    formal_bucket = extract_punishment_bucket(case_text)
+    if formal_bucket > 0 and outcome_code == 0:
+        bucket_id = formal_bucket
 
     punishment_text = PUNISHMENT_BUCKETS.get(bucket_id, "None / Fine Only / Acquittal")
     severity = bucket_id + 1
 
-    # 4. Predict Outcome (Appeal Allowed vs Dismissed)
-    # If the conviction is upheld or accused had strong direct evidence against them:
-    is_dismissed = (bucket_id >= 2) or any(s in raw_sections for s in ["302", "376", "395"])
-    outcome_code = 0 if is_dismissed else 1
-    outcome_label = OUTCOME_LABELS[outcome_code]
-    outcome_confidence = 0.88 if is_dismissed else 0.81
-
-    # 5. Extract Sentences for Explainability
+    # 5. Extract & Prioritize Evidentiary Sentences for Explainability
     sentences = split_into_sentences(cleaned)
     rationales = []
     if sentences:
-        for idx, sent in enumerate(sentences[:3]):
+        def evidentiary_salience(s: str) -> int:
+            s_low = s.lower()
+            weight = 0
+            if any(w in s_low for w in ["kill", "murder", "attack", "assault", "wound", "knife", "rod", "gun", "cheat", "fraud", "money", "rape", "threat", "dowry", "died"]):
+                weight += 4
+            if any(w in s_low for w in ["witness", "saw", "identified", "testified", "recovered", "seized", "post-mortem", "doctor", "blood"]):
+                weight += 4
+            if any(w in s_low for w in ["hostile", "contradict", "doubt", "compromise", "delay", "alibi", "innocent", "false", "dispute"]):
+                weight += 5
+            return weight
+
+        ranked_sentences = sorted(sentences, key=evidentiary_salience, reverse=True)
+        top_sentences = ranked_sentences[:3] if len(ranked_sentences) >= 3 else sentences[:3]
+
+        for idx, sent in enumerate(top_sentences):
             rationales.append(SentenceRationale(
                 rank=idx + 1,
                 sentence=sent,
@@ -203,6 +211,7 @@ def predict_case(request: CasePredictionRequest):
         outcome=outcome_label,
         outcome_code=outcome_code,
         outcome_confidence=outcome_confidence,
+        conclusion_rationale=conclusion_text,
         cleaned_facts=cleaned,
         sections=sections_list,
         punishment_bucket_id=bucket_id,

@@ -826,9 +826,9 @@ The appellant argues failure of identification and lack of motive...`;
                         </h2>
 
                         <p className="text-xs sm:text-sm text-slate-700 max-w-lg leading-relaxed font-medium">
-                          {result.outcome_code === 1
+                          {result.conclusion_rationale || (result.outcome_code === 1
                             ? "Appeal accepted: Conviction or impugned order set aside due to factual or statutory gaps."
-                            : "Lower court conviction upheld based on prosecution witness testimonies & forensic evidence."}
+                            : "Lower court conviction upheld based on prosecution witness testimonies & forensic evidence.")}
                         </p>
                       </div>
 
