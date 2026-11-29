@@ -321,118 +321,79 @@ export default function App() {
           </section>
 
           {/* Core Capabilities Section */}
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="text-center space-y-2 max-w-2xl mx-auto">
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
-                System Architecture & Pillars
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="text-center space-y-1.5 max-w-xl mx-auto">
+              <span className="text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 border border-blue-200 px-3 py-0.5 rounded-full">
+                System Pillars
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Engineered for Indian Jurisprudence
+                Core Capabilities
               </h2>
-              <p className="text-sm text-slate-600">
-                Four purpose-built pillars addressing length, domain vocabulary, and decision explainability:
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Pillar 1 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:shadow-md hover:border-blue-400 transition-all flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center">
-                      <Layers className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-mono font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200">
-                      3 Joint Heads
-                    </span>
+              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs hover:border-blue-400 transition-colors space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="h-9 w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <Layers className="w-4 h-4" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-base text-slate-900">Multi-Task Learning</h3>
-                    <p className="text-xs text-blue-600 font-semibold mt-0.5">Shared InLegalBERT Encoder</p>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Jointly predicts appeal outcome, IPC penal sections, and sentencing severity in a single unified forward pass.
-                  </p>
+                  <span className="text-[10px] font-mono font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200">
+                    3 Heads
+                  </span>
                 </div>
-                <div className="pt-2 border-t border-slate-100 text-[11px] font-semibold text-slate-500 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-                  60% Parameter Efficiency
-                </div>
+                <h3 className="font-bold text-sm text-slate-900">Multi-Task Learning</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Predicts verdict, IPC charges, and sentencing severity in one pass.
+                </p>
               </div>
 
               {/* Pillar 2 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:shadow-md hover:border-emerald-400 transition-all flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center">
-                      <ShieldCheck className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200">
-                      Zero Leakage
-                    </span>
+              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs hover:border-emerald-400 transition-colors space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="h-9 w-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <ShieldCheck className="w-4 h-4" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-base text-slate-900">Anti-Leakage Shield</h3>
-                    <p className="text-xs text-emerald-600 font-semibold mt-0.5">Operative Order Cleansing</p>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Strips concluding dispositions and verdict orders, forcing the model to infer decisions strictly from factual evidence.
-                  </p>
+                  <span className="text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200">
+                    Clean Facts
+                  </span>
                 </div>
-                <div className="pt-2 border-t border-slate-100 text-[11px] font-semibold text-slate-500 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                  100% Fact-Only Deduction
-                </div>
+                <h3 className="font-bold text-sm text-slate-900">Leakage Shield</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Strips operative orders to enforce strict fact-only legal deduction.
+                </p>
               </div>
 
               {/* Pillar 3 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:shadow-md hover:border-purple-400 transition-all flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-lg bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center">
-                      <Sparkles className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-mono font-bold bg-purple-50 text-purple-700 px-2 py-0.5 rounded border border-purple-200">
-                      XAI Engine
-                    </span>
+              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs hover:border-purple-400 transition-colors space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="h-9 w-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                    <Sparkles className="w-4 h-4" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-base text-slate-900">Sentence Rationales</h3>
-                    <p className="text-xs text-purple-600 font-semibold mt-0.5">Leave-One-Out Sensitivity</p>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Ranks and highlights the specific witness and forensic statements that directly influenced the judicial prediction.
-                  </p>
+                  <span className="text-[10px] font-mono font-bold bg-purple-50 text-purple-700 px-2 py-0.5 rounded border border-purple-200">
+                    XAI
+                  </span>
                 </div>
-                <div className="pt-2 border-t border-slate-100 text-[11px] font-semibold text-slate-500 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-purple-500"></span>
-                  Quantified Confidence Drops
-                </div>
+                <h3 className="font-bold text-sm text-slate-900">Sentence Rationales</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Highlights the exact witness and forensic evidence driving the ruling.
+                </p>
               </div>
 
               {/* Pillar 4 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-lg bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center">
-                      <Search className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-mono font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-200">
-                      Hybrid Search
-                    </span>
+              <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs hover:border-amber-400 transition-colors space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="h-9 w-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <Search className="w-4 h-4" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-base text-slate-900">Precedent Retrieval</h3>
-                    <p className="text-xs text-amber-600 font-semibold mt-0.5">BM25 + Dense Matching</p>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Instantly searches 34,816 Supreme Court rulings to retrieve top-3 historically aligned precedents and outcomes.
-                  </p>
+                  <span className="text-[10px] font-mono font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-200">
+                    34.8K Corpus
+                  </span>
                 </div>
-                <div className="pt-2 border-t border-slate-100 text-[11px] font-semibold text-slate-500 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                  34.8K SC Cases Indexed
-                </div>
+                <h3 className="font-bold text-sm text-slate-900">Precedent Search</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Matches facts against historical Supreme Court rulings with BM25.
+                </p>
               </div>
             </div>
           </section>
