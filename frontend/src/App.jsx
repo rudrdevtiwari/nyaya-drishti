@@ -60,6 +60,33 @@ function detectMatterType(text) {
   return "Criminal Appeal (Cr.A.)";
 }
 
+function AnimatedCounter({ target, duration = 1200, suffix = "" }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let startTime = null;
+    let animationFrameId;
+
+    const animate = (currentTime) => {
+      if (!startTime) startTime = currentTime;
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      // easeOutExpo for smooth deceleration
+      const easedProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const currentVal = Math.round(easedProgress * target);
+      setCount(currentVal);
+
+      if (progress < 1) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [target, duration]);
+
+  return <span>{count}{suffix}</span>;
+}
+
 export default function App() {
   const [activeView, setActiveView] = useState("landing"); // 'landing' | 'workspace'
   const [caseInput, setCaseInput] = useState("");
@@ -810,7 +837,12 @@ The appellant argues failure of identification and lack of motive...`;
                         }`}
                       >
                         <div className="text-3xl font-black font-mono tracking-tight">
-                          {Math.round(result.outcome_confidence * 100)}%
+                          <AnimatedCounter
+                            key={`counter-${analysisSeq}`}
+                            target={Math.round(result.outcome_confidence * 100)}
+                            suffix="%"
+                            duration={1400}
+                          />
                         </div>
                         <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500">
                           Confidence
