@@ -396,60 +396,58 @@ export default function App() {
             </div>
           </section>
 
-          {/* Workflow Steps */}
-          <section className="bg-white border-y border-slate-200 py-16 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto space-y-10">
-              <div className="text-center space-y-2 max-w-2xl mx-auto">
-                <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-                  How The Pipeline Works
+          {/* Workflow Steps - Same background as rest of page */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-4 pb-4">
+            <div className="text-center space-y-2 max-w-2xl mx-auto">
+              <span className="text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                How The Pipeline Works
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                From Raw Facts to Multi-Task Legal Verdict
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="p-5 rounded-xl border border-slate-200 bg-white shadow-xs space-y-2">
+                <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                  Step 01
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-                  From Raw Facts to Multi-Task Legal Verdict
-                </h2>
+                <h4 className="font-bold text-sm text-slate-900">Sanitize Case Facts</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Input case facts and automatically strip final operative orders to eliminate label leakage.
+                </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-                  <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
-                    Step 01
-                  </span>
-                  <h4 className="font-bold text-sm text-slate-900">Sanitize Case Facts</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Input case facts and automatically strip final operative orders to eliminate label leakage.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-                  <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
-                    Step 02
-                  </span>
-                  <h4 className="font-bold text-sm text-slate-900">Hierarchical Encoding</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Process texts through InLegalBERT in 512-token windows with active chunk mean pooling.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-                  <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
-                    Step 03
-                  </span>
-                  <h4 className="font-bold text-sm text-slate-900">Multi-Task Predictions</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Jointly predict the verdict, penal code charges, sentencing bucket, and matching Supreme Court precedents.
-                  </p>
-                </div>
+              <div className="p-5 rounded-xl border border-slate-200 bg-white shadow-xs space-y-2">
+                <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                  Step 02
+                </span>
+                <h4 className="font-bold text-sm text-slate-900">Hierarchical Encoding</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Process texts through InLegalBERT in 512-token windows with active chunk mean pooling.
+                </p>
               </div>
 
-              <div className="text-center pt-4">
-                <button
-                  onClick={() => setActiveView("workspace")}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/20 transition-all"
-                >
-                  <Gavel className="w-4 h-4" />
-                  <span>Try It Yourself in Live Analyzer</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+              <div className="p-5 rounded-xl border border-slate-200 bg-white shadow-xs space-y-2">
+                <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                  Step 03
+                </span>
+                <h4 className="font-bold text-sm text-slate-900">Multi-Task Predictions</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Jointly predict the verdict, penal code charges, sentencing bucket, and matching Supreme Court precedents.
+                </p>
               </div>
+            </div>
+
+            <div className="text-center pt-2">
+              <button
+                onClick={() => setActiveView("workspace")}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/20 transition-all"
+              >
+                <Gavel className="w-4 h-4" />
+                <span>Launch Live Case Analyzer</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </section>
         </div>
@@ -458,22 +456,22 @@ export default function App() {
       {/* VIEW 2: INTERACTIVE WORKSPACE */}
       {activeView === "workspace" && (
         <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
-          {/* Header Banner */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          {/* Header Title */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-slate-900">Judicial Case Analysis Workspace</h1>
+                <h1 className="text-lg sm:text-xl font-bold text-slate-900">Case Analysis & Judgment Prediction</h1>
                 <span className="text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
                   Live
                 </span>
               </div>
-              <p className="text-sm text-slate-600 mt-0.5">
-                Paste criminal case facts to predict the appeal verdict, identify applicable IPC sections, determine punishment severity, and retrieve matching Supreme Court precedents.
+              <p className="text-xs text-slate-500 mt-0.5">
+                Input criminal case facts to predict the verdict, penal charges, sentencing severity, and matching precedents.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-lg self-start md:self-center shrink-0">
+            <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Anti-Leakage Protection Active</span>
+              <span>Anti-Leakage Filter Active</span>
             </div>
           </div>
 
@@ -481,23 +479,21 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Column: Input Form */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+              <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-3.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-blue-600" />
                     <h2 className="font-semibold text-sm text-slate-900">Case Facts Narrative</h2>
                   </div>
-                  <span className="text-xs font-medium text-slate-500 font-mono">
-                    {caseInput.length} chars
-                  </span>
+                  <span className="text-xs font-mono text-slate-500">{caseInput.length} chars</span>
                 </div>
 
-                {/* Sample Case Buttons */}
+                {/* Compact Sample Case Selector Chips */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-600 block">
-                    Load Preloaded Indian Court Cases:
-                  </label>
-                  <div className="grid grid-cols-1 gap-1.5">
+                  <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
+                    Quick Load Example:
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
                     {SAMPLE_CASES.map((sample) => {
                       const isSelected = selectedSample === sample.id;
                       return (
@@ -505,19 +501,13 @@ export default function App() {
                           key={sample.id}
                           type="button"
                           onClick={() => handleSelectCase(sample)}
-                          className={`text-left p-2.5 rounded-lg border text-xs transition-all flex items-center justify-between ${
+                          className={`text-xs px-2.5 py-1 rounded-lg border font-medium transition-all ${
                             isSelected
-                              ? "bg-blue-50/70 border-blue-400 font-medium text-blue-900 shadow-sm"
-                              : "bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700"
+                              ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                              : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
                           }`}
                         >
-                          <div>
-                            <div className="font-semibold text-slate-900">{sample.title}</div>
-                            <div className="text-[11px] text-slate-500">{sample.sections}</div>
-                          </div>
-                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${sample.tagColor}`}>
-                            {sample.tag}
-                          </span>
+                          {sample.tag}
                         </button>
                       );
                     })}
@@ -526,17 +516,14 @@ export default function App() {
 
                 {/* Text Area */}
                 <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Facts & Evidentiary Summary:
-                  </label>
                   <textarea
-                    rows={10}
+                    rows={11}
                     value={caseInput}
                     onChange={(e) => {
                       setCaseInput(e.target.value);
                       setSelectedSample(null);
                     }}
-                    placeholder="Paste prosecution case, witness testimonies, recovery of weapons, and medical report findings..."
+                    placeholder="Enter or paste case facts (prosecution case, witness testimonies, recovery of weapons, medical findings)..."
                     className="w-full rounded-lg border border-slate-300 p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-colors resize-y leading-relaxed"
                   />
                 </div>
@@ -575,108 +562,106 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Note box */}
-              <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3.5 text-xs text-blue-900 flex items-start gap-2.5">
+              {/* Note */}
+              <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3 text-xs text-blue-900 flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                <div className="leading-relaxed">
-                  <strong>Hierarchical 512-Token Chunking:</strong> Judgments exceeding 512 tokens are automatically split into overlapping windows and mean-pooled to preserve complete factual context.
-                </div>
+                <span className="leading-relaxed">
+                  <strong>Hierarchical Chunk Pooling:</strong> Judgments exceeding 512 tokens are automatically processed in sliding windows to preserve complete context.
+                </span>
               </div>
             </div>
 
-            {/* Right Column: Results Display */}
+            {/* Right Column: Clean Results Display */}
             <div className="lg:col-span-7 space-y-4">
               {result ? (
                 <>
-                  {/* 1. Hero Verdict Card */}
+                  {/* 1. Clear Verdict Card */}
                   <div
-                    className={`rounded-xl border p-5 shadow-sm transition-all ${
+                    className={`rounded-xl border p-5 shadow-xs transition-all ${
                       result.outcome_code === 0
                         ? "bg-rose-50 border-rose-200 text-rose-950"
                         : "bg-emerald-50 border-emerald-200 text-emerald-950"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <div className="flex items-center gap-2">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
                           {result.outcome_code === 0 ? (
-                            <XCircle className="w-5 h-5 text-rose-600" />
+                            <XCircle className="w-4 h-4 text-rose-600" />
                           ) : (
-                            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                           )}
-                          <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                            Predicted Court Ruling
-                          </span>
+                          <span>Predicted Court Verdict</span>
                         </div>
 
-                        <h2 className="text-2xl font-bold tracking-tight mt-1">
+                        <h2 className="text-2xl font-bold tracking-tight">
                           {result.outcome}
                         </h2>
 
-                        <p className="text-xs text-slate-700 mt-1">
+                        <p className="text-xs text-slate-700">
                           {result.outcome_code === 0
-                            ? "The appellate court upholds the lower court conviction based on verified prosecution evidence."
-                            : "The appellate court accepts the appeal and sets aside conviction due to legal or factual gaps."}
+                            ? "Lower court conviction upheld based on prosecution witness & forensic evidence."
+                            : "Appeal accepted and conviction set aside due to factual or statutory gaps."}
                         </p>
                       </div>
 
-                      <div className="bg-white/80 border border-slate-200/80 rounded-lg p-3 text-center shrink-0 min-w-[120px] shadow-xs">
+                      <div className="bg-white border border-slate-200 rounded-lg p-3 text-center shrink-0 min-w-[120px] shadow-xs">
                         <div className="text-xl font-bold font-mono text-slate-900">
                           {Math.round(result.outcome_confidence * 100)}%
                         </div>
                         <span className="text-[10px] uppercase font-semibold text-slate-500">
-                          Model Confidence
+                          Confidence
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* 2. Punishment Severity Gauge */}
-                  <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-amber-600" />
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                          Punishment Severity Bucket
-                        </h3>
+                  {/* 2. Key Findings Grid (Applicable Sections & Sentencing) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {/* Applicable Sections Card */}
+                    <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                        <BookOpen className="w-4 h-4 text-blue-600" />
+                        <span>Applicable IPC Sections</span>
                       </div>
-                      <span className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
-                        {result.punishment_label}
-                      </span>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {result.sections.map((sec, i) => (
+                          <span
+                            key={i}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200"
+                          >
+                            <span className="font-mono font-bold">{sec.code}</span>
+                            <span className="text-slate-500 font-normal">({sec.title.split(" ")[0]})</span>
+                          </span>
+                        ))}
+                      </div>
                     </div>
 
-                    {/* 4 Steps Visual */}
-                    <div className="grid grid-cols-4 gap-2">
-                      {PUNISHMENT_LEVELS.map((level) => {
-                        const isCurrent = level.id === result.punishment_bucket_id;
-                        return (
-                          <div
-                            key={level.id}
-                            className={`p-2.5 rounded-lg border text-center transition-all ${
-                              isCurrent
-                                ? "bg-amber-50 border-amber-400 font-bold text-amber-900 shadow-xs ring-2 ring-amber-400/20"
-                                : "bg-slate-50 border-slate-200 text-slate-500 opacity-70"
-                            }`}
-                          >
-                            <div className="text-xs font-semibold">{level.label}</div>
-                            <div className="text-[10px] text-slate-500 mt-0.5 hidden sm:block">
-                              {level.detail}
-                            </div>
-                          </div>
-                        );
-                      })}
+                    {/* Sentencing Duration Card */}
+                    <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                        <Clock className="w-4 h-4 text-amber-600" />
+                        <span>Estimated Punishment</span>
+                      </div>
+                      <div className="pt-1">
+                        <div className="text-sm font-bold text-slate-900 font-mono">
+                          {result.punishment_label}
+                        </div>
+                        <div className="text-[11px] text-slate-500 mt-0.5">
+                          Severity Level {result.punishment_bucket_id + 1} of 4
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  {/* 3. Clean Tabs Console */}
-                  <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                    {/* Tabs Header */}
+                  {/* 3. Deep Dive Tabs (Evidence, Precedents, Leakage) */}
+                  <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+                    {/* Clean Tabs Header */}
                     <div className="flex border-b border-slate-200 bg-slate-50/70 px-3 overflow-x-auto">
                       {[
-                        { id: "sections", label: `Applicable Sections (${result.sections?.length || 0})`, icon: BookOpen },
-                        { id: "rationales", label: "Evidence Rationales", icon: Sparkles },
+                        { id: "rationales", label: "Evidence Rationales (Why?)", icon: Sparkles },
                         { id: "precedents", label: `Similar Precedents (${result.similar_cases?.length || 0})`, icon: Search },
-                        { id: "leakage", label: "Leakage Audit", icon: ShieldCheck }
+                        { id: "leakage", label: "Leakage Filter Audit", icon: ShieldCheck }
                       ].map((tab) => {
                         const Icon = tab.icon;
                         const isActive = activeTab === tab.id;
@@ -685,7 +670,7 @@ export default function App() {
                             key={tab.id}
                             type="button"
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex items-center gap-1.5 py-3 px-3 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                            className={`flex items-center gap-1.5 py-3 px-3.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
                               isActive
                                 ? "border-blue-600 text-blue-700 bg-white"
                                 : "border-transparent text-slate-600 hover:text-slate-900"
@@ -700,44 +685,11 @@ export default function App() {
 
                     {/* Tab Body */}
                     <div className="p-4 sm:p-5">
-                      {/* Sections Tab */}
-                      {activeTab === "sections" && (
-                        <div className="space-y-2.5">
-                          <p className="text-xs text-slate-500 mb-2">
-                            Offences detected by the multi-label classification head:
-                          </p>
-                          <div className="grid grid-cols-1 gap-2">
-                            {result.sections.map((sec, i) => (
-                              <div
-                                key={i}
-                                className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-50 flex items-center justify-between gap-3 transition-colors"
-                              >
-                                <div className="flex items-center gap-2.5">
-                                  <span className="font-mono text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200 px-2 py-0.5 rounded">
-                                    {sec.code}
-                                  </span>
-                                  <div>
-                                    <div className="text-xs font-bold text-slate-900">{sec.title}</div>
-                                    <div className="text-[11px] text-slate-500">Indian Penal Code violation</div>
-                                  </div>
-                                </div>
-                                <div className="text-right shrink-0">
-                                  <span className="text-[10px] text-slate-500 uppercase block font-semibold">Confidence</span>
-                                  <span className="text-xs font-bold font-mono text-slate-800">
-                                    {Math.round(sec.confidence * 100)}%
-                                  </span>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
                       {/* Rationales Tab */}
                       {activeTab === "rationales" && (
                         <div className="space-y-3">
                           <p className="text-xs text-slate-500">
-                            Sentences whose presence caused the largest shift in model probability (leave-one-out importance):
+                            Sentences whose presence produced the largest impact on the decision (leave-one-out importance):
                           </p>
                           {result.rationales?.map((r) => (
                             <div
@@ -746,10 +698,10 @@ export default function App() {
                             >
                               <div className="flex items-center justify-between text-xs">
                                 <span className="font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded text-[11px]">
-                                  Evidence #{r.rank}
+                                  Key Evidence #{r.rank}
                                 </span>
                                 <span className="text-xs font-mono font-semibold text-slate-700">
-                                  Impact: +{(r.importance_score * 100).toFixed(0)}% confidence drop
+                                  +{(r.importance_score * 100).toFixed(0)}% confidence shift
                                 </span>
                               </div>
                               <blockquote className="border-l-2 border-blue-500 pl-3 text-xs sm:text-sm text-slate-800 italic leading-relaxed">
@@ -764,7 +716,7 @@ export default function App() {
                       {activeTab === "precedents" && (
                         <div className="space-y-3">
                           <p className="text-xs text-slate-500">
-                            Top 3 matching historical judgments retrieved from the Supreme Court benchmark corpus:
+                            Historical Supreme Court judgments with closest factual and legal alignment:
                           </p>
                           {result.similar_cases?.map((c, idx) => (
                             <div
@@ -776,7 +728,7 @@ export default function App() {
                                   {idx + 1}. {c.title}
                                 </span>
                                 <span className="text-xs font-mono font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
-                                  Match: {c.score}
+                                  Score: {c.score}
                                 </span>
                               </div>
                               <p className="text-xs text-slate-600 leading-relaxed">{c.facts_snippet}</p>
@@ -802,7 +754,7 @@ export default function App() {
                         <div className="space-y-3">
                           <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg flex items-center gap-2">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                            <span>Concluding disposition and order sentences were removed to avoid label leakage.</span>
+                            <span>Concluding disposition text was stripped so the model predicts strictly from facts.</span>
                           </div>
                           <div className="border border-slate-200 rounded-lg p-3 bg-slate-50 text-xs font-mono text-slate-800 whitespace-pre-wrap max-h-48 overflow-y-auto">
                             {result.cleaned_facts}
