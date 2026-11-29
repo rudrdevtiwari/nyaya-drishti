@@ -25,7 +25,10 @@ import {
   GitBranch,
   Upload,
   FilePlus,
-  Mail
+  Mail,
+  Send,
+  Copy,
+  Check
 } from "lucide-react";
 
 const DEFAULT_BENCHMARK_FACTS = `The prosecution case is that on the evening of 12th April 1995, the victim was returning home from the village market. The accused persons, armed with iron rods and lathis, intercepted the victim near the culvert. Witnesses PW-2 and PW-3 testified that accused No. 1 struck the victim repeatedly on the head while accused No. 2 held him down. The medical officer PW-4 observed multiple skull fractures and contusions caused by blunt weapons. The defense argued that there was total darkness at the time of the occurrence and identification of the accused was doubtful. However, recovery of the blood-stained iron rod was made pursuant to disclosure statements under Section 27 of the Evidence Act.
@@ -65,7 +68,14 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("rationales");
   const [result, setResult] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const fileInputRef = useRef(null);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("rudradevtiwari.2005@gmail.com");
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
   const inferredMatter = result?.inferred_matter_type || detectMatterType(caseInput);
 
@@ -494,34 +504,53 @@ The appellant argues failure of identification and lack of motive...`;
             </div>
           </section>
 
-          {/* Project Author & Contact Section */}
-          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-2">
-            <div className="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5 text-center sm:text-left">
-                <div className="h-11 w-11 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 font-bold text-sm shadow-xs shrink-0 font-mono">
-                  RDT
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 justify-center sm:justify-start">
-                    <h3 className="font-bold text-sm text-slate-900">Rudr Dev Tiwari</h3>
-                    <span className="text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full">
-                      Project Lead & Developer
-                    </span>
+          {/* Project Author & Connect Section */}
+          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/70 to-blue-50/40 p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="space-y-2.5 text-center md:text-left">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Author & Research Inquiries</span>
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Nyaya Drishti • Multi-Task Legal Judgment Prediction & Precedent Retrieval for Indian Courts
+
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                    Rudr Dev Tiwari
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
+                    Have questions about the InLegalBERT multi-task architecture, Indian court datasets, or legal NLP research? Feel free to connect directly.
                   </p>
                 </div>
-              </div>
 
-              <div className="flex items-center gap-2">
-                <a
-                  href="mailto:rudradevtiwari.2005@gmail.com"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-blue-600 border border-slate-200 text-xs font-semibold transition-colors shadow-xs"
-                >
-                  <Mail className="w-3.5 h-3.5 text-blue-600" />
-                  <span>rudradevtiwari.2005@gmail.com</span>
-                </a>
+                {/* Engaging Interactive Action Buttons */}
+                <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
+                  <a
+                    href="mailto:rudradevtiwari.2005@gmail.com"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-blue-500/20 active:scale-[0.98] transition-all"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Send Email</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold shadow-xs active:scale-[0.98] transition-all"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-600" />
+                        <span className="text-emerald-700">Copied to Clipboard!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4 text-slate-500" />
+                        <span>rudradevtiwari.2005@gmail.com</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
           </section>
