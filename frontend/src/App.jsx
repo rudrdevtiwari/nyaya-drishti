@@ -258,15 +258,9 @@ export default function App() {
               Live Case Analyzer
             </button>
 
-            <a
-              href="https://github.com/rudrdevtiwari/nyaya-drishti"
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors shadow-sm ml-1"
-            >
-              <span>GitHub</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-            </a>
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50/80 border border-amber-200 text-amber-900 text-xs shadow-xs ml-1 font-serif tracking-wide">
+              <span className="font-bold text-[11px]">यतो धर्मस्ततो जयः</span>
+            </div>
           </nav>
         </div>
       </header>
