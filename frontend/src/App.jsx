@@ -582,8 +582,8 @@ The appellant argues failure of identification and lack of motive...`;
       {/* VIEW 2: INTERACTIVE WORKSPACE */}
       {activeView === "workspace" && (
         <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
-          {/* Header Title */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+          {/* Header Title with Glassmorphism */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 glass-card rounded-xl p-4 sm:p-5">
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg sm:text-xl font-bold text-slate-900">Case Analysis & Judgment Prediction</h1>
@@ -595,7 +595,7 @@ The appellant argues failure of identification and lack of motive...`;
                 Indian Judicial Intelligence: analyze case pleadings, predict verdicts, applicable IPC sections, and sentencing duration.
               </p>
             </div>
-            <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+            <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-white/70 backdrop-blur-xs border border-slate-200/80 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0 shadow-2xs">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>Anti-Leakage Filter Active</span>
             </div>
@@ -603,10 +603,10 @@ The appellant argues failure of identification and lack of motive...`;
 
           {/* 2-Column Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left Column: Input Form */}
+            {/* Left Column: Input Form Glass Card */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="glass-card rounded-xl p-4 sm:p-5 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100/80">
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-blue-600" />
                     <h2 className="font-semibold text-sm text-slate-900">Case Docket & Facts Narrative</h2>
@@ -625,7 +625,7 @@ The appellant argues failure of identification and lack of motive...`;
                     <select
                       value={court}
                       onChange={(e) => setCourt(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
+                      className="w-full bg-white/70 backdrop-blur-xs border border-slate-200/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium shadow-2xs"
                     >
                       <option>Supreme Court of India</option>
                       <option>High Court of Delhi</option>
@@ -642,7 +642,7 @@ The appellant argues failure of identification and lack of motive...`;
                       value={caseNumber}
                       onChange={(e) => setCaseNumber(e.target.value)}
                       placeholder="e.g. Crl.A. 421/1998 or FIR 248/2023"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
+                      className="w-full bg-white/70 backdrop-blur-xs border border-slate-200/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono shadow-2xs"
                     />
                   </div>
                 </div>
@@ -660,7 +660,7 @@ The appellant argues failure of identification and lack of motive...`;
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/70 hover:bg-white text-slate-700 font-medium text-xs transition-colors border border-slate-200/60 shadow-2xs backdrop-blur-xs"
                       title="Upload plain text FIR, charge-sheet, or trial brief"
                     >
                       <Upload className="w-3.5 h-3.5 text-slate-600" />
@@ -670,7 +670,7 @@ The appellant argues failure of identification and lack of motive...`;
                     <button
                       type="button"
                       onClick={handleInsertTemplate}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/70 hover:bg-white text-slate-700 font-medium text-xs transition-colors border border-slate-200/60 shadow-2xs backdrop-blur-xs"
                       title="Insert standard Indian criminal pleading sections"
                     >
                       <FilePlus className="w-3.5 h-3.5 text-slate-600" />
@@ -701,10 +701,10 @@ The appellant argues failure of identification and lack of motive...`;
                     }}
                     placeholder="Enter or paste case facts (prosecution narrative, witness statements PW-1..PW-N, medical post-mortem report, recoveries under Section 27, defense arguments)..."
                     aria-label="Case Facts and Evidence Text"
-                    className="w-full rounded-lg border border-slate-300 p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-colors resize-y leading-relaxed font-sans"
+                    className="w-full rounded-lg border border-slate-300/80 bg-white/80 backdrop-blur-xs p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-all resize-y leading-relaxed font-sans shadow-inner-xs"
                   />
                   <div className="flex items-center justify-between mt-1 text-[11px] text-slate-400">
-                    <span>Press <kbd className="font-mono bg-slate-100 border border-slate-300 px-1 py-0.5 rounded text-slate-600">Ctrl + Enter</kbd> to analyze</span>
+                    <span>Press <kbd className="font-mono bg-white/80 border border-slate-300/80 px-1 py-0.5 rounded text-slate-600 shadow-2xs">Ctrl + Enter</kbd> to analyze</span>
                     {caseInput.length < 20 && caseInput.length > 0 && (
                       <span className="text-amber-600">Minimum 20 characters required</span>
                     )}
@@ -712,7 +712,7 @@ The appellant argues failure of identification and lack of motive...`;
                 </div>
 
                 {/* Action Buttons */}
-                <div className="pt-2 flex items-center justify-between border-t border-slate-100">
+                <div className="pt-2 flex items-center justify-between border-t border-slate-100/80">
                   <button
                     type="button"
                     onClick={() => setCaseInput("")}
@@ -743,7 +743,7 @@ The appellant argues failure of identification and lack of motive...`;
               </div>
 
               {/* Note */}
-              <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3 text-xs text-blue-900 flex items-start gap-2">
+              <div className="glass-card-subtle rounded-xl p-3 text-xs text-blue-950 flex items-start gap-2 border-blue-200/60">
                 <AlertCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
                   <strong>Hierarchical Chunk Pooling:</strong> Judgments exceeding 512 tokens are automatically processed in sliding windows to preserve complete context.
@@ -781,18 +781,18 @@ The appellant argues failure of identification and lack of motive...`;
                 </div>
               ) : result ? (
                 <>
-                  {/* 1. Clear Verdict Card (Animates & Pops In First) */}
+                  {/* 1. Clear Verdict Card with Frosted Glassmorphism */}
                   <div
                     key={`verdict-${analysisSeq}`}
                     className={`relative overflow-hidden rounded-2xl p-6 transition-all animate-pop-in ${
                       result.outcome_code === 1
-                        ? "bg-gradient-to-br from-emerald-50/95 via-white to-emerald-100/50 border-2 border-emerald-500 shadow-xl shadow-emerald-500/15 ring-4 ring-emerald-500/10 text-emerald-950"
-                        : "bg-gradient-to-br from-rose-50/95 via-white to-rose-100/50 border-2 border-rose-500 shadow-xl shadow-rose-500/15 ring-4 ring-rose-500/10 text-rose-950"
+                        ? "glass-verdict-emerald text-emerald-950"
+                        : "glass-verdict-rose text-rose-950"
                     }`}
                   >
                     {/* Ambient Glow Halo */}
                     <div
-                      className={`absolute -right-12 -top-12 w-48 h-48 rounded-full blur-2xl pointer-events-none opacity-50 ${
+                      className={`absolute -right-12 -top-12 w-48 h-48 rounded-full blur-2xl pointer-events-none opacity-40 ${
                         result.outcome_code === 1 ? "bg-emerald-400" : "bg-rose-400"
                       }`}
                     />
@@ -801,10 +801,10 @@ The appellant argues failure of identification and lack of motive...`;
                       <div className="space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <div
-                            className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border shadow-2xs ${
+                            className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border shadow-2xs backdrop-blur-xs ${
                               result.outcome_code === 1
-                                ? "bg-emerald-100 text-emerald-900 border-emerald-300"
-                                : "bg-rose-100 text-rose-900 border-rose-300"
+                                ? "bg-emerald-100/90 text-emerald-900 border-emerald-300/80"
+                                : "bg-rose-100/90 text-rose-900 border-rose-300/80"
                             }`}
                           >
                             {result.outcome_code === 1 ? (
@@ -815,7 +815,7 @@ The appellant argues failure of identification and lack of motive...`;
                             <span>Predicted Court Verdict</span>
                           </div>
 
-                          <span className="text-[11px] font-semibold bg-white/95 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-xs">
+                          <span className="text-[11px] font-semibold bg-white/90 text-slate-700 border border-slate-200/80 px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-2xs backdrop-blur-xs">
                             <Sparkles className="w-3 h-3 text-blue-600" />
                             <span>{result.inferred_matter_type || inferredMatter}</span>
                           </span>
@@ -833,7 +833,7 @@ The appellant argues failure of identification and lack of motive...`;
                       </div>
 
                       <div
-                        className={`bg-white rounded-xl p-4 text-center shrink-0 min-w-[130px] border-2 shadow-md ${
+                        className={`glass-card-subtle rounded-xl p-4 text-center shrink-0 min-w-[130px] border-2 shadow-md ${
                           result.outcome_code === 1
                             ? "border-emerald-300 text-emerald-800"
                             : "border-rose-300 text-rose-800"
@@ -854,12 +854,12 @@ The appellant argues failure of identification and lack of motive...`;
                     </div>
                   </div>
 
-                  {/* 2. Key Findings Grid - Each Card Animates Individually */}
+                  {/* 2. Key Findings Grid - Each Card Glassmorphism */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {/* Block 2: Applicable Sections Card */}
                     <div
                       key={`sec-card-${analysisSeq}`}
-                      className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2 animate-block-2 hover:border-blue-300 transition-colors"
+                      className="glass-card rounded-xl p-4 shadow-sm space-y-2 animate-block-2 hover:border-blue-300 transition-colors"
                     >
                       <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         <BookOpen className="w-4 h-4 text-blue-600" />
@@ -869,7 +869,7 @@ The appellant argues failure of identification and lack of motive...`;
                         {result.sections.map((sec, i) => (
                           <span
                             key={i}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50/80 text-blue-800 border border-blue-200/80 backdrop-blur-xs shadow-2xs"
                           >
                             <span className="font-mono font-bold">{sec.code}</span>
                             <span className="text-slate-500 font-normal">({sec.title.split(" ")[0]})</span>
@@ -881,7 +881,7 @@ The appellant argues failure of identification and lack of motive...`;
                     {/* Block 3: Sentencing Duration Card */}
                     <div
                       key={`pun-card-${analysisSeq}`}
-                      className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2 animate-block-3 hover:border-amber-300 transition-colors"
+                      className="glass-card rounded-xl p-4 shadow-sm space-y-2 animate-block-3 hover:border-amber-300 transition-colors"
                     >
                       <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wider">
                         <Clock className="w-4 h-4 text-amber-600" />
@@ -899,9 +899,9 @@ The appellant argues failure of identification and lack of motive...`;
                   </div>
 
                   {/* Block 4: Deep Dive Tabs Container */}
-                  <div key={`deepdive-${analysisSeq}`} className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden animate-block-4">
+                  <div key={`deepdive-${analysisSeq}`} className="glass-card rounded-xl shadow-md overflow-hidden animate-block-4">
                     {/* Clean Tabs Header */}
-                    <div className="flex border-b border-slate-200 bg-slate-50/70 px-3 overflow-x-auto">
+                    <div className="flex border-b border-slate-200/70 bg-white/40 backdrop-blur-xs px-3 overflow-x-auto">
                       {[
                         { id: "rationales", label: "Evidence Rationales (Why?)", icon: Sparkles },
                         { id: "precedents", label: `Similar Precedents (${result.similar_cases?.length || 0})`, icon: Search },
@@ -916,7 +916,7 @@ The appellant argues failure of identification and lack of motive...`;
                             onClick={() => setActiveTab(tab.id)}
                             className={`flex items-center gap-1.5 py-3 px-3.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
                               isActive
-                                ? "border-blue-600 text-blue-700 bg-white"
+                                ? "border-blue-600 text-blue-700 bg-white/70 shadow-2xs"
                                 : "border-transparent text-slate-600 hover:text-slate-900"
                             }`}
                           >
@@ -938,11 +938,11 @@ The appellant argues failure of identification and lack of motive...`;
                           {result.rationales?.map((r, idx) => (
                             <div
                               key={`${analysisSeq}-${r.rank}`}
-                              className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5 animate-block-item hover:bg-slate-50 transition-colors"
+                              className="p-3.5 rounded-lg border border-white/90 bg-white/60 shadow-2xs space-y-1.5 animate-block-item hover:bg-white/80 transition-colors backdrop-blur-xs"
                               style={{ animationDelay: `${0.95 + idx * 0.16}s` }}
                             >
                               <div className="flex items-center justify-between text-xs">
-                                <span className="font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded text-[11px]">
+                                <span className="font-semibold text-blue-700 bg-blue-50/90 border border-blue-200 px-2 py-0.5 rounded text-[11px]">
                                   Key Evidence #{r.rank}
                                 </span>
                                 <span className="text-xs font-mono font-semibold text-slate-700">
@@ -966,14 +966,14 @@ The appellant argues failure of identification and lack of motive...`;
                           {result.similar_cases?.map((c, idx) => (
                             <div
                               key={`${analysisSeq}-${c.id || idx}`}
-                              className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5 animate-block-item hover:bg-slate-50 transition-colors"
+                              className="p-3.5 rounded-lg border border-white/90 bg-white/60 shadow-2xs space-y-1.5 animate-block-item hover:bg-white/80 transition-colors backdrop-blur-xs"
                               style={{ animationDelay: `${0.95 + idx * 0.16}s` }}
                             >
                               <div className="flex items-center justify-between">
                                 <span className="font-bold text-xs sm:text-sm text-slate-900">
                                   {idx + 1}. {c.title}
                                 </span>
-                                <span className="text-xs font-mono font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+                                <span className="text-xs font-mono font-semibold text-blue-700 bg-blue-50/90 border border-blue-200 px-2 py-0.5 rounded">
                                   Score: {c.score}
                                 </span>
                               </div>
@@ -981,7 +981,7 @@ The appellant argues failure of identification and lack of motive...`;
                               <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/60">
                                 <div className="flex gap-1">
                                   {c.sections?.map((s, sIdx) => (
-                                    <span key={sIdx} className="font-mono text-[10px] bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded">
+                                    <span key={sIdx} className="font-mono text-[10px] bg-white/90 text-slate-800 border border-slate-200 px-1.5 py-0.5 rounded">
                                       {s}
                                     </span>
                                   ))}
@@ -1000,7 +1000,7 @@ The appellant argues failure of identification and lack of motive...`;
                         <div className="space-y-3">
                           <div
                             key={`leak-banner-${analysisSeq}`}
-                            className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg flex items-center gap-2 animate-block-item"
+                            className="text-xs text-emerald-800 bg-emerald-50/80 border border-emerald-200/80 p-2.5 rounded-lg flex items-center gap-2 animate-block-item shadow-2xs backdrop-blur-xs"
                             style={{ animationDelay: "0.95s" }}
                           >
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -1008,7 +1008,7 @@ The appellant argues failure of identification and lack of motive...`;
                           </div>
                           <div
                             key={`leak-text-${analysisSeq}`}
-                            className="border border-slate-200 rounded-lg p-3 bg-slate-50 text-xs font-mono text-slate-800 whitespace-pre-wrap max-h-48 overflow-y-auto animate-block-item"
+                            className="border border-slate-200/70 rounded-lg p-3 bg-white/60 backdrop-blur-xs text-xs font-mono text-slate-800 whitespace-pre-wrap max-h-48 overflow-y-auto animate-block-item shadow-2xs"
                             style={{ animationDelay: "1.1s" }}
                           >
                             {result.cleaned_facts}
@@ -1019,7 +1019,7 @@ The appellant argues failure of identification and lack of motive...`;
                   </div>
                 </>
               ) : (
-                <div className="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-12 text-center text-slate-500 shadow-xs space-y-3">
+                <div className="glass-card rounded-xl p-12 text-center text-slate-500 shadow-md space-y-3">
                   <img src="/logo.jpg" alt="Nyaya Drishti" className="w-14 h-14 mx-auto opacity-70 mb-1 object-contain mix-blend-multiply" />
                   <h3 className="text-base font-bold text-slate-800">Judicial Intelligence Engine Ready</h3>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
