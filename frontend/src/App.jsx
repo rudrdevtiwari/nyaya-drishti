@@ -37,16 +37,36 @@ const PUNISHMENT_LEVELS = [
   { id: 3, label: "Life / Death", detail: "Severe penal punishment" }
 ];
 
+function detectMatterType(text) {
+  if (!text) return "Criminal Appeal (Cr.A.)";
+  const lower = text.toLowerCase();
+  
+  if (/anticipatory bail|grant of bail|regular bail|enlarge on bail|bail application|custody|undertrial|section 438|section 439/i.test(lower)) {
+    return "Bail Application (Sec. 439 / 438 CrPC)";
+  }
+  if (/quash|quashing|section 482|abuse of process|inherent powers|cognizance|discharge|revision petition|section 397/i.test(lower)) {
+    return "Criminal Revision / Quashing (Sec. 482 CrPC)";
+  }
+  if (/special leave petition|slp \(crl\)|article 136|leave granted|leave to appeal/i.test(lower)) {
+    return "Special Leave Petition (Crl.) [SLP]";
+  }
+  if (/writ petition|habeas corpus|article 226|article 32/i.test(lower)) {
+    return "Writ Petition (Criminal) [WP (Crl)]";
+  }
+  return "Criminal Appeal (Cr.A.)";
+}
+
 export default function App() {
   const [activeView, setActiveView] = useState("landing"); // 'landing' | 'workspace'
   const [caseInput, setCaseInput] = useState(DEFAULT_BENCHMARK_FACTS);
   const [court, setCourt] = useState("Supreme Court of India");
-  const [appealType, setAppealType] = useState("Criminal Appeal (Cr.A.)");
   const [caseNumber, setCaseNumber] = useState("Crl.A. No. 421/1998");
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("rationales");
   const [result, setResult] = useState(null);
   const fileInputRef = useRef(null);
+
+  const inferredMatter = result?.inferred_matter_type || detectMatterType(caseInput);
 
   useEffect(() => {
     handlePredict(DEFAULT_BENCHMARK_FACTS);
@@ -171,7 +191,8 @@ export default function App() {
         punishment_bucket_id: bucket,
         punishment_label: punishment,
         rationales,
-        similar_cases: precedents
+        similar_cases: precedents,
+        inferred_matter_type: detectMatterType(text)
       });
     } finally {
       setLoading(false);
@@ -217,7 +238,6 @@ The appellant argues failure of identification and lack of motive...`;
     setCaseInput(DEFAULT_BENCHMARK_FACTS);
     setCaseNumber("Crl.A. No. 421/1998");
     setCourt("Supreme Court of India");
-    setAppealType("Criminal Appeal (Cr.A.)");
     handlePredict(DEFAULT_BENCHMARK_FACTS);
   };
 
@@ -528,17 +548,16 @@ The appellant argues failure of identification and lack of motive...`;
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Matter Type</label>
-                    <select
-                      value={appealType}
-                      onChange={(e) => setAppealType(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
-                    >
-                      <option>Criminal Appeal (Cr.A.)</option>
-                      <option>Special Leave Petition (Crl.)</option>
-                      <option>Bail Application (Sec. 439)</option>
-                      <option>Criminal Revision</option>
-                    </select>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="text-[11px] font-semibold text-slate-500">Matter Classification</label>
+                      <span className="text-[10px] text-blue-600 font-semibold flex items-center gap-0.5">
+                        <Sparkles className="w-2.5 h-2.5" />
+                        Auto-Guessed
+                      </span>
+                    </div>
+                    <div className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 flex items-center justify-between truncate shadow-xs">
+                      <span className="truncate">{inferredMatter}</span>
+                    </div>
                   </div>
 
                   <div>
@@ -671,13 +690,19 @@ The appellant argues failure of identification and lack of motive...`;
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                          {result.outcome_code === 0 ? (
-                            <XCircle className="w-4 h-4 text-rose-600" />
-                          ) : (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                          )}
-                          <span>Predicted Court Verdict</span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                            {result.outcome_code === 0 ? (
+                              <XCircle className="w-4 h-4 text-rose-600" />
+                            ) : (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                            )}
+                            <span>Predicted Court Verdict</span>
+                          </div>
+                          <span className="text-[11px] font-semibold bg-white/90 text-slate-700 border border-slate-200/80 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 shadow-xs">
+                            <Sparkles className="w-3 h-3 text-blue-600" />
+                            <span>{result.inferred_matter_type || inferredMatter}</span>
+                          </span>
                         </div>
 
                         <h2 className="text-2xl font-bold tracking-tight">

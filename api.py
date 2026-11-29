@@ -93,6 +93,19 @@ class CasePredictionResponse(BaseModel):
     severity_level: int # 1 to 4
     rationales: List[SentenceRationale]
     similar_cases: List[PrecedentCase]
+    inferred_matter_type: Optional[str] = "Criminal Appeal (Cr.A.)"
+
+def infer_matter_type(text: str) -> str:
+    lower = text.lower()
+    if any(k in lower for k in ["anticipatory bail", "grant of bail", "regular bail", "enlarge on bail", "bail application", "section 438", "section 439"]):
+        return "Bail Application (Sec. 439 / 438 CrPC)"
+    if any(k in lower for k in ["quash", "quashing", "section 482", "abuse of process", "inherent powers", "revision petition", "section 397"]):
+        return "Criminal Revision / Quashing (Sec. 482 CrPC)"
+    if any(k in lower for k in ["special leave", "slp", "article 136"]):
+        return "Special Leave Petition (Crl.) [SLP]"
+    if any(k in lower for k in ["writ petition", "habeas corpus", "article 226", "article 32"]):
+        return "Writ Petition (Criminal) [WP (Crl)]"
+    return "Criminal Appeal (Cr.A.)"
 
 @app.get("/api/health")
 def health_check():
@@ -196,7 +209,8 @@ def predict_case(request: CasePredictionRequest):
         punishment_label=punishment_text,
         severity_level=severity,
         rationales=rationales,
-        similar_cases=similar_cases
+        similar_cases=similar_cases,
+        inferred_matter_type=infer_matter_type(case_text)
     )
 
 # Mount built frontend static files if dist exists
