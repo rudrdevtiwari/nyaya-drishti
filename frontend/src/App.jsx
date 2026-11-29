@@ -24,7 +24,8 @@ import {
   Lock,
   GitBranch,
   Upload,
-  FilePlus
+  FilePlus,
+  Mail
 } from "lucide-react";
 
 const DEFAULT_BENCHMARK_FACTS = `The prosecution case is that on the evening of 12th April 1995, the victim was returning home from the village market. The accused persons, armed with iron rods and lathis, intercepted the victim near the culvert. Witnesses PW-2 and PW-3 testified that accused No. 1 struck the victim repeatedly on the head while accused No. 2 held him down. The medical officer PW-4 observed multiple skull fractures and contusions caused by blunt weapons. The defense argued that there was total darkness at the time of the occurrence and identification of the accused was doubtful. However, recovery of the blood-stained iron rod was made pursuant to disclosure statements under Section 27 of the Evidence Act.
@@ -492,6 +493,38 @@ The appellant argues failure of identification and lack of motive...`;
               </button>
             </div>
           </section>
+
+          {/* Project Author & Contact Section */}
+          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-2">
+            <div className="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5 text-center sm:text-left">
+                <div className="h-11 w-11 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 font-bold text-sm shadow-xs shrink-0 font-mono">
+                  RDT
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 justify-center sm:justify-start">
+                    <h3 className="font-bold text-sm text-slate-900">Rudr Dev Tiwari</h3>
+                    <span className="text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full">
+                      Project Lead & Developer
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Nyaya Drishti • Multi-Task Legal Judgment Prediction & Precedent Retrieval for Indian Courts
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href="mailto:rudradevtiwari.2005@gmail.com"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-blue-600 border border-slate-200 text-xs font-semibold transition-colors shadow-xs"
+                >
+                  <Mail className="w-3.5 h-3.5 text-blue-600" />
+                  <span>rudradevtiwari.2005@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </section>
         </div>
       )}
 
@@ -878,13 +911,23 @@ The appellant argues failure of identification and lack of motive...`;
       )}
 
       {/* Clean Institutional Footer */}
-      <footer className="bg-white border-t border-slate-200 py-6 mt-12">
+      <footer className="bg-white border-t border-slate-200 py-6 mt-12 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2 font-medium text-slate-700">
             <img src="/logo.jpg" alt="Nyaya Drishti" className="w-5 h-5 object-contain mix-blend-multiply" />
-            <span>Nyaya Drishti • Indian Legal Judgment Prediction & Precedent Search</span>
+            <span>Nyaya Drishti • Indian Legal Judgment Prediction</span>
           </div>
-          <div>Indian Judicial Intelligence • InLegalBERT Multi-Task Framework</div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>Author: <strong className="text-slate-800 font-semibold">Rudr Dev Tiwari</strong></span>
+            <span>•</span>
+            <a
+              href="mailto:rudradevtiwari.2005@gmail.com"
+              className="text-blue-600 hover:text-blue-800 hover:underline inline-flex items-center gap-1 font-medium"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>rudradevtiwari.2005@gmail.com</span>
+            </a>
+          </div>
         </div>
       </footer>
     </div>
