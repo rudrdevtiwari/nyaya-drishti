@@ -257,27 +257,27 @@ The appellant argues failure of identification and lack of motive...`;
 
       {/* Top Navbar */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-18 flex items-center justify-between py-2">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveView("landing")}
-              className="group flex items-center gap-2.5 text-left focus:outline-none"
+              className="group flex items-center gap-3 text-left focus:outline-none"
             >
               <img
                 src="/logo.jpg"
                 alt="Nyaya Drishti Emblem"
-                className="h-9 w-9 object-contain mix-blend-multiply shrink-0 transition-transform group-hover:scale-105"
+                className="h-11 w-11 sm:h-12 sm:w-12 object-contain mix-blend-multiply shrink-0 transition-transform group-hover:scale-105"
               />
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-lg text-slate-900 tracking-tight group-hover:text-blue-600 transition-colors">
+                  <span className="font-bold text-lg sm:text-xl text-slate-900 tracking-tight group-hover:text-blue-600 transition-colors">
                     Nyaya Drishti
                   </span>
                   <span className="text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full">
                     v2.0
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 hidden sm:block">
+                <p className="text-[11px] sm:text-xs text-slate-500 hidden sm:block">
                   Multi-Task Legal Judgment Prediction
                 </p>
               </div>
