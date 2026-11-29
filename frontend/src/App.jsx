@@ -494,29 +494,33 @@ The appellant argues failure of identification and lack of motive...`;
           </section>
 
           {/* Project Author & Connect Section */}
-          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-            <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/70 to-blue-50/40 p-6 sm:p-8 shadow-xs">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="space-y-2.5 text-center md:text-left">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Author & Research Inquiries</span>
+          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 text-white p-7 sm:p-10 shadow-xl border border-slate-800">
+              {/* Subtle background ambient glow */}
+              <div className="absolute -right-16 -top-16 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -left-16 -bottom-16 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+
+              <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="space-y-3 text-center md:text-left">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold backdrop-blur-xs">
+                    <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Research & Inquiries</span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                     Rudr Dev Tiwari
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
-                    Have questions about the InLegalBERT multi-task architecture, Indian court datasets, or legal NLP research? Feel free to connect directly.
+                  <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+                    Have questions about the InLegalBERT multi-task architecture, Indian judgment corpora, or legal NLP research? Feel free to connect directly.
                   </p>
                 </div>
 
                 {/* Engaging Interactive Action Buttons */}
-                <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
+                <div className="relative z-10 flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
                   <a
                     href="mailto:rudradevtiwari.2005@gmail.com"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-blue-500/20 active:scale-[0.98] transition-all"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/30 active:scale-[0.98] transition-all"
                   >
                     <Send className="w-4 h-4" />
                     <span>Send Email</span>
@@ -525,16 +529,16 @@ The appellant argues failure of identification and lack of motive...`;
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold shadow-xs active:scale-[0.98] transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/80 text-xs sm:text-sm font-semibold shadow-sm active:scale-[0.98] transition-all backdrop-blur-xs"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="w-4 h-4 text-emerald-600" />
-                        <span className="text-emerald-700">Copied to Clipboard!</span>
+                        <Check className="w-4 h-4 text-emerald-400" />
+                        <span className="text-emerald-300">Copied to Clipboard!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-4 h-4 text-slate-500" />
+                        <Copy className="w-4 h-4 text-slate-400" />
                         <span>rudradevtiwari.2005@gmail.com</span>
                       </>
                     )}
