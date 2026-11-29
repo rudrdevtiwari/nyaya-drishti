@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Scale,
   Gavel,
@@ -22,38 +22,13 @@ import {
   BarChart3,
   HelpCircle,
   Lock,
-  GitBranch
+  GitBranch,
+  Upload,
+  FilePlus
 } from "lucide-react";
 
-const SAMPLE_CASES = [
-  {
-    id: "sample-1",
-    title: "Fatal Head Assault with Iron Rods",
-    sections: "IPC 302, 34",
-    tag: "Homicide",
-    tagColor: "bg-red-50 text-red-700 border-red-200",
-    facts: `The prosecution case is that on the evening of 12th April 1995, the victim was returning home from the village market. The accused persons, armed with iron rods and lathis, intercepted the victim near the culvert. Witnesses PW-2 and PW-3 testified that accused No. 1 struck the victim repeatedly on the head while accused No. 2 held him down. The medical officer PW-4 observed multiple skull fractures and contusions caused by blunt weapons. The defense argued that there was total darkness at the time of the occurrence and identification of the accused was doubtful. However, recovery of the blood-stained iron rod was made pursuant to disclosure statements under Section 27 of the Evidence Act.
-IN THE RESULT, the criminal appeal is dismissed and conviction under Section 302 IPC is sustained.`
-  },
-  {
-    id: "sample-2",
-    title: "Sale of Mortgaged Agricultural Land",
-    sections: "IPC 420, 406",
-    tag: "Fraud / Cheating",
-    tagColor: "bg-amber-50 text-amber-700 border-amber-200",
-    facts: `The informant alleged that the accused approached him with an agreement to sell agricultural land situated in Tehsil Sadar. The accused collected an advance consideration of Rs. 15,00,000 by issuing fraudulent title deeds and misrepresenting himself as the sole surviving legal heir. Subsequent inquiries revealed that the land had already been mortgaged to a state bank and auction proceedings were pending. The appellant argued that this was purely a dispute of a civil nature arising out of a contractual breach and criminal prosecution was an abuse of process.
-ORDER ACCORDINGLY, criminal proceedings under Section 420 IPC are quashed.`
-  },
-  {
-    id: "sample-3",
-    title: "Matrimonial Cruelty & Kitchen Fire",
-    sections: "IPC 498A, 304B",
-    tag: "Matrimonial Appeal",
-    tagColor: "bg-purple-50 text-purple-700 border-purple-200",
-    facts: `The appellant was married to the deceased Seema in the year 1992. It was alleged that the appellant and his family persistently subjected the deceased to mental and physical cruelty demanding a television set and a motorcycle. The deceased sustained 85% burn injuries inside the matrimonial home within seven years of marriage. A dying declaration was recorded by the Executive Magistrate PW-6, wherein the deceased stated that she caught fire accidentally while cooking on a stove and that the husband tried to extinguish the fire.
-WE DIRECT THAT the conviction under Section 498A be sustained but conviction under 304B set aside.`
-  }
-];
+const DEFAULT_BENCHMARK_FACTS = `The prosecution case is that on the evening of 12th April 1995, the victim was returning home from the village market. The accused persons, armed with iron rods and lathis, intercepted the victim near the culvert. Witnesses PW-2 and PW-3 testified that accused No. 1 struck the victim repeatedly on the head while accused No. 2 held him down. The medical officer PW-4 observed multiple skull fractures and contusions caused by blunt weapons. The defense argued that there was total darkness at the time of the occurrence and identification of the accused was doubtful. However, recovery of the blood-stained iron rod was made pursuant to disclosure statements under Section 27 of the Evidence Act.
+IN THE RESULT, the criminal appeal is dismissed and conviction under Section 302 IPC is sustained.`;
 
 const PUNISHMENT_LEVELS = [
   { id: 0, label: "None / Fine", detail: "Acquittal or nominal fine" },
@@ -64,14 +39,17 @@ const PUNISHMENT_LEVELS = [
 
 export default function App() {
   const [activeView, setActiveView] = useState("landing"); // 'landing' | 'workspace'
-  const [caseInput, setCaseInput] = useState(SAMPLE_CASES[0].facts);
-  const [selectedSample, setSelectedSample] = useState("sample-1");
+  const [caseInput, setCaseInput] = useState(DEFAULT_BENCHMARK_FACTS);
+  const [court, setCourt] = useState("Supreme Court of India");
+  const [appealType, setAppealType] = useState("Criminal Appeal (Cr.A.)");
+  const [caseNumber, setCaseNumber] = useState("Crl.A. No. 421/1998");
   const [loading, setLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState("sections");
+  const [activeTab, setActiveTab] = useState("rationales");
   const [result, setResult] = useState(null);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
-    handlePredict(SAMPLE_CASES[0].facts);
+    handlePredict(DEFAULT_BENCHMARK_FACTS);
   }, []);
 
   const handlePredict = async (textToUse) => {
@@ -200,14 +178,63 @@ export default function App() {
     }
   };
 
-  const handleSelectCase = (sample) => {
-    setSelectedSample(sample.id);
-    setCaseInput(sample.facts);
-    handlePredict(sample.facts);
+  const handleFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const content = event.target?.result;
+      if (typeof content === "string") {
+        setCaseInput(content);
+        if (content.trim().length >= 20) {
+          handlePredict(content);
+        }
+      }
+    };
+    reader.readAsText(file);
   };
 
+  const handleInsertTemplate = () => {
+    const template = `[1. PROSECUTION CASE & FACTUAL MATRIX]
+On [Date], the complainant lodged an FIR stating that...
+
+[2. WITNESS TESTIMONIES & DEPOSITIONS]
+Witness PW-1 (Informant) testified that...
+Witness PW-2 corroborated the presence of the accused...
+
+[3. MEDICAL FINDINGS & POST-MORTEM REPORT]
+The Medical Officer PW-4 noted multiple contusions and fractures caused by blunt weapon...
+
+[4. DISCLOSURE STATEMENT & RECOVERY (SEC. 27)]
+Pursuant to confession under Section 27, the weapon was recovered from...
+
+[5. DEFENSE CONTENTIONS & GROUNDS OF APPEAL]
+The appellant argues failure of identification and lack of motive...`;
+    setCaseInput(template);
+  };
+
+  const handleLoadBenchmark = () => {
+    setCaseInput(DEFAULT_BENCHMARK_FACTS);
+    setCaseNumber("Crl.A. No. 421/1998");
+    setCourt("Supreme Court of India");
+    setAppealType("Criminal Appeal (Cr.A.)");
+    handlePredict(DEFAULT_BENCHMARK_FACTS);
+  };
+
+  const wordCount = caseInput.trim() ? caseInput.trim().split(/\s+/).length : 0;
+  const estTokens = Math.round(wordCount * 1.3);
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans relative">
+      {/* Whole-page unified watermark wallpaper */}
+      <div className="fixed inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden z-0">
+        <img
+          src="/logo.jpg"
+          alt=""
+          className="w-[520px] sm:w-[720px] lg:w-[860px] max-w-none object-contain opacity-[0.045] mix-blend-multiply"
+        />
+      </div>
+
       {/* Top Navbar */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -268,15 +295,6 @@ export default function App() {
       {/* VIEW 1: LANDING PAGE */}
       {activeView === "landing" && (
         <div className="relative flex-1 space-y-16 pb-20 overflow-hidden">
-          {/* Whole-page unified watermark wallpaper */}
-          <div className="fixed inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden z-0">
-            <img
-              src="/logo.jpg"
-              alt=""
-              className="w-[520px] sm:w-[700px] lg:w-[840px] max-w-none object-contain opacity-[0.05] mix-blend-multiply"
-            />
-          </div>
-
           {/* Hero Section */}
           <section className="relative z-10 pt-16 pb-6 px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto text-center space-y-6">
@@ -455,9 +473,9 @@ export default function App() {
 
       {/* VIEW 2: INTERACTIVE WORKSPACE */}
       {activeView === "workspace" && (
-        <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
           {/* Header Title */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg sm:text-xl font-bold text-slate-900">Case Analysis & Judgment Prediction</h1>
@@ -466,7 +484,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                Input criminal case facts to predict the verdict, penal charges, sentencing severity, and matching precedents.
+                Indian Judicial Intelligence: analyze case pleadings, predict verdicts, applicable IPC sections, and sentencing duration.
               </p>
             </div>
             <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
@@ -479,39 +497,101 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Column: Input Form */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-3.5">
-                <div className="flex items-center justify-between">
+              <div className="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-blue-600" />
-                    <h2 className="font-semibold text-sm text-slate-900">Case Facts Narrative</h2>
+                    <h2 className="font-semibold text-sm text-slate-900">Case Docket & Facts Narrative</h2>
                   </div>
-                  <span className="text-xs font-mono text-slate-500">{caseInput.length} chars</span>
+                  <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
+                    <span>{wordCount} words</span>
+                    <span>•</span>
+                    <span>~{estTokens} tokens</span>
+                  </div>
                 </div>
 
-                {/* Compact Sample Case Selector Chips */}
-                <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
-                    Quick Load Example:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SAMPLE_CASES.map((sample) => {
-                      const isSelected = selectedSample === sample.id;
-                      return (
-                        <button
-                          key={sample.id}
-                          type="button"
-                          onClick={() => handleSelectCase(sample)}
-                          className={`text-xs px-2.5 py-1 rounded-lg border font-medium transition-all ${
-                            isSelected
-                              ? "bg-blue-600 text-white border-blue-600 shadow-xs"
-                              : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
-                          }`}
-                        >
-                          {sample.tag}
-                        </button>
-                      );
-                    })}
+                {/* Real-World Judicial Particulars Bar */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Court / Forum</label>
+                    <select
+                      value={court}
+                      onChange={(e) => setCourt(e.target.value)}
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
+                    >
+                      <option>Supreme Court of India</option>
+                      <option>High Court of Delhi</option>
+                      <option>High Court of Bombay</option>
+                      <option>High Court of Allahabad</option>
+                      <option>Sessions & Trial Court</option>
+                    </select>
                   </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Matter Type</label>
+                    <select
+                      value={appealType}
+                      onChange={(e) => setAppealType(e.target.value)}
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
+                    >
+                      <option>Criminal Appeal (Cr.A.)</option>
+                      <option>Special Leave Petition (Crl.)</option>
+                      <option>Bail Application (Sec. 439)</option>
+                      <option>Criminal Revision</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Case / FIR Number</label>
+                    <input
+                      type="text"
+                      value={caseNumber}
+                      onChange={(e) => setCaseNumber(e.target.value)}
+                      placeholder="e.g. Crl.A. 421/1998"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
+                    />
+                  </div>
+                </div>
+
+                {/* Practical Pleading Utilities */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      onChange={handleFileUpload}
+                      accept=".txt,.text,.md"
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition-colors"
+                      title="Upload plain text FIR, charge-sheet, or trial brief"
+                    >
+                      <Upload className="w-3.5 h-3.5 text-slate-600" />
+                      <span>Upload FIR / Brief</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleInsertTemplate}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition-colors"
+                      title="Insert standard Indian criminal pleading sections"
+                    >
+                      <FilePlus className="w-3.5 h-3.5 text-slate-600" />
+                      <span>Insert Pleading Outline</span>
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleLoadBenchmark}
+                    className="text-blue-600 hover:text-blue-800 font-semibold text-[11px] transition-colors"
+                    title="Load standard benchmark appeal facts"
+                  >
+                    Load Bench Dossier
+                  </button>
                 </div>
 
                 {/* Text Area */}
@@ -519,23 +599,29 @@ export default function App() {
                   <textarea
                     rows={11}
                     value={caseInput}
-                    onChange={(e) => {
-                      setCaseInput(e.target.value);
-                      setSelectedSample(null);
+                    onChange={(e) => setCaseInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.ctrlKey && e.key === "Enter") {
+                        handlePredict();
+                      }
                     }}
-                    placeholder="Enter or paste case facts (prosecution case, witness testimonies, recovery of weapons, medical findings)..."
-                    className="w-full rounded-lg border border-slate-300 p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-colors resize-y leading-relaxed"
+                    placeholder="Enter or paste case facts (prosecution narrative, witness statements PW-1..PW-N, medical post-mortem report, recoveries under Section 27, defense arguments)..."
+                    aria-label="Case Facts and Evidence Text"
+                    className="w-full rounded-lg border border-slate-300 p-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-colors resize-y leading-relaxed font-sans"
                   />
+                  <div className="flex items-center justify-between mt-1 text-[11px] text-slate-400">
+                    <span>Press <kbd className="font-mono bg-slate-100 border border-slate-300 px-1 py-0.5 rounded text-slate-600">Ctrl + Enter</kbd> to analyze</span>
+                    {caseInput.length < 20 && caseInput.length > 0 && (
+                      <span className="text-amber-600">Minimum 20 characters required</span>
+                    )}
+                  </div>
                 </div>
 
                 {/* Action Buttons */}
                 <div className="pt-2 flex items-center justify-between border-t border-slate-100">
                   <button
                     type="button"
-                    onClick={() => {
-                      setCaseInput("");
-                      setSelectedSample(null);
-                    }}
+                    onClick={() => setCaseInput("")}
                     className="text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors"
                   >
                     Clear Text
@@ -544,7 +630,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handlePredict()}
-                    disabled={loading}
+                    disabled={loading || caseInput.trim().length < 20}
                     className="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 transition-colors shadow-sm disabled:opacity-50 flex items-center gap-2"
                   >
                     {loading ? (
