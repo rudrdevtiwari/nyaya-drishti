@@ -82,10 +82,10 @@ theme = gr.themes.Soft(
     secondary_hue="slate",
 )
 
-with gr.Blocks(theme=theme, title="NyayaNet | Indian Legal Judgment Prediction & Precedent Finder") as demo:
-    gr.Markdown("# ⚖️ NyayaNet: Multi-Task Legal Judgment Prediction for Indian Courts")
+with gr.Blocks(theme=theme, title="Nyaya Drishti | Indian Legal Judgment Prediction & Precedent Finder") as demo:
+    gr.Markdown("# ⚖️ Nyaya Drishti: Multi-Task Legal Judgment Prediction for Indian Courts")
     gr.Markdown(
-        "**NyayaNet** is a Multi-Task Deep Learning system powered by **InLegalBERT** to analyze criminal case facts, "
+        "**Nyaya Drishti** is a Multi-Task Deep Learning system powered by **InLegalBERT** to analyze criminal case facts, "
         "predict court outcomes, applicable Indian Penal Code (IPC) sections, punishment duration, "
         "extract sentence rationales, and retrieve past precedent judgments."
     )
