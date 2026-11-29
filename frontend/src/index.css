@@ -27,3 +27,27 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
+/* Sequential Staggered Animations */
+@keyframes fadeInUpStagger {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-1 {
+  animation: fadeInUpStagger 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.animate-fade-in-2 {
+  animation: fadeInUpStagger 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.animate-fade-in-3 {
+  animation: fadeInUpStagger 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+}

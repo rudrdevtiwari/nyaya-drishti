@@ -68,6 +68,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("rationales");
   const [result, setResult] = useState(null);
+  const [analysisSeq, setAnalysisSeq] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const fileInputRef = useRef(null);
 
@@ -95,6 +96,7 @@ export default function App() {
       if (res.ok) {
         const data = await res.json();
         setResult(data);
+        setAnalysisSeq((prev) => prev + 1);
       } else {
         throw new Error("FastAPI offline");
       }
@@ -201,6 +203,7 @@ export default function App() {
         similar_cases: precedents,
         inferred_matter_type: detectMatterType(text)
       });
+      setAnalysisSeq((prev) => prev + 1);
     } finally {
       setLoading(false);
     }
@@ -720,11 +723,38 @@ The appellant argues failure of identification and lack of motive...`;
 
             {/* Right Column: Clean Results Display */}
             <div className="lg:col-span-7 space-y-4">
-              {result ? (
+              {loading ? (
+                <div className="space-y-4 animate-pulse">
+                  {/* Verdict Skeleton */}
+                  <div className="rounded-xl border border-blue-200/60 bg-blue-50/40 p-6 space-y-3">
+                    <div className="h-4 bg-blue-200/60 rounded-full w-44"></div>
+                    <div className="h-8 bg-blue-200/80 rounded-lg w-2/3"></div>
+                    <div className="h-3 bg-blue-200/40 rounded w-4/5"></div>
+                  </div>
+                  {/* Metrics Skeleton */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="h-28 bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                      <div className="h-3 bg-slate-200 rounded w-28"></div>
+                      <div className="h-6 bg-slate-100 rounded w-full"></div>
+                    </div>
+                    <div className="h-28 bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                      <div className="h-3 bg-slate-200 rounded w-28"></div>
+                      <div className="h-6 bg-slate-100 rounded w-full"></div>
+                    </div>
+                  </div>
+                  {/* Deep dive Skeleton */}
+                  <div className="h-48 bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+                    <div className="h-4 bg-slate-200 rounded w-36"></div>
+                    <div className="h-16 bg-slate-100 rounded"></div>
+                    <div className="h-16 bg-slate-100 rounded"></div>
+                  </div>
+                </div>
+              ) : result ? (
                 <>
-                  {/* 1. Clear Verdict Card */}
+                  {/* 1. Clear Verdict Card (Animates In First) */}
                   <div
-                    className={`rounded-xl border p-5 shadow-xs transition-all ${
+                    key={`verdict-${analysisSeq}`}
+                    className={`rounded-xl border p-5 shadow-xs transition-all animate-fade-in-1 ${
                       result.outcome_code === 0
                         ? "bg-rose-50 border-rose-200 text-rose-950"
                         : "bg-emerald-50 border-emerald-200 text-emerald-950"
@@ -769,8 +799,8 @@ The appellant argues failure of identification and lack of motive...`;
                     </div>
                   </div>
 
-                  {/* 2. Key Findings Grid (Applicable Sections & Sentencing) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {/* 2. Key Findings Grid (Animates In Second) */}
+                  <div key={`grid-${analysisSeq}`} className="grid grid-cols-1 sm:grid-cols-2 gap-3 animate-fade-in-2">
                     {/* Applicable Sections Card */}
                     <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2">
                       <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 uppercase tracking-wider">
@@ -807,8 +837,8 @@ The appellant argues failure of identification and lack of motive...`;
                     </div>
                   </div>
 
-                  {/* 3. Deep Dive Tabs (Evidence, Precedents, Leakage) */}
-                  <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+                  {/* 3. Deep Dive Tabs (Animates In Third) */}
+                  <div key={`deepdive-${analysisSeq}`} className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden animate-fade-in-3">
                     {/* Clean Tabs Header */}
                     <div className="flex border-b border-slate-200 bg-slate-50/70 px-3 overflow-x-auto">
                       {[
