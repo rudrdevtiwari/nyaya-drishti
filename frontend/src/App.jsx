@@ -261,14 +261,18 @@ The appellant argues failure of identification and lack of motive...`;
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveView("landing")}
-              className="flex items-center gap-2.5 text-left focus:outline-none"
+              className="group flex items-center gap-2.5 text-left focus:outline-none"
             >
-              <div className="h-10 w-10 rounded-lg overflow-hidden border border-slate-200 bg-white p-0.5 flex items-center justify-center shadow-xs shrink-0">
-                <img src="/logo.jpg" alt="Nyaya Drishti Emblem" className="h-full w-full object-contain" />
-              </div>
+              <img
+                src="/logo.jpg"
+                alt="Nyaya Drishti Emblem"
+                className="h-9 w-9 object-contain mix-blend-multiply shrink-0 transition-transform group-hover:scale-105"
+              />
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-lg text-slate-900 tracking-tight">Nyaya Drishti</span>
+                  <span className="font-bold text-lg text-slate-900 tracking-tight group-hover:text-blue-600 transition-colors">
+                    Nyaya Drishti
+                  </span>
                   <span className="text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full">
                     v2.0
                   </span>
@@ -864,7 +868,7 @@ The appellant argues failure of identification and lack of motive...`;
                 </>
               ) : (
                 <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400">
-                  <img src="/logo.jpg" alt="Nyaya Drishti" className="w-12 h-12 mx-auto opacity-50 mb-2 object-contain" />
+                  <img src="/logo.jpg" alt="Nyaya Drishti" className="w-12 h-12 mx-auto opacity-60 mb-2 object-contain mix-blend-multiply" />
                   <p className="text-sm font-medium">Click "Analyze & Predict" to view judgment results</p>
                 </div>
               )}
@@ -877,7 +881,7 @@ The appellant argues failure of identification and lack of motive...`;
       <footer className="bg-white border-t border-slate-200 py-6 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2 font-medium text-slate-700">
-            <img src="/logo.jpg" alt="Nyaya Drishti" className="w-5 h-5 object-contain" />
+            <img src="/logo.jpg" alt="Nyaya Drishti" className="w-5 h-5 object-contain mix-blend-multiply" />
             <span>Nyaya Drishti • Indian Legal Judgment Prediction & Precedent Search</span>
           </div>
           <div>Indian Judicial Intelligence • InLegalBERT Multi-Task Framework</div>
