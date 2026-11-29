@@ -62,9 +62,9 @@ function detectMatterType(text) {
 
 export default function App() {
   const [activeView, setActiveView] = useState("landing"); // 'landing' | 'workspace'
-  const [caseInput, setCaseInput] = useState(DEFAULT_BENCHMARK_FACTS);
+  const [caseInput, setCaseInput] = useState("");
   const [court, setCourt] = useState("Supreme Court of India");
-  const [caseNumber, setCaseNumber] = useState("Crl.A. No. 421/1998");
+  const [caseNumber, setCaseNumber] = useState("");
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("rationales");
   const [result, setResult] = useState(null);
@@ -78,10 +78,6 @@ export default function App() {
   };
 
   const inferredMatter = result?.inferred_matter_type || detectMatterType(caseInput);
-
-  useEffect(() => {
-    handlePredict(DEFAULT_BENCHMARK_FACTS);
-  }, []);
 
   const handlePredict = async (textToUse) => {
     const text = (textToUse !== undefined ? textToUse : caseInput).trim();
@@ -922,9 +918,12 @@ The appellant argues failure of identification and lack of motive...`;
                   </div>
                 </>
               ) : (
-                <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400">
-                  <img src="/logo.jpg" alt="Nyaya Drishti" className="w-12 h-12 mx-auto opacity-60 mb-2 object-contain mix-blend-multiply" />
-                  <p className="text-sm font-medium">Click "Analyze & Predict" to view judgment results</p>
+                <div className="bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl p-12 text-center text-slate-500 shadow-xs space-y-3">
+                  <img src="/logo.jpg" alt="Nyaya Drishti" className="w-14 h-14 mx-auto opacity-70 mb-1 object-contain mix-blend-multiply" />
+                  <h3 className="text-base font-bold text-slate-800">Judicial Intelligence Engine Ready</h3>
+                  <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+                    Paste case facts or witness depositions on the left and click <strong>"Analyze & Predict"</strong> to compute multi-task predictions.
+                  </p>
                 </div>
               )}
             </div>
