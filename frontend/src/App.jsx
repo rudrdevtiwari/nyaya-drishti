@@ -294,7 +294,7 @@ The appellant argues failure of identification and lack of motive...`;
 
       {/* Top Navbar */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-18 flex items-center justify-between py-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-18 flex items-center justify-between py-2 relative">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveView("landing")}
@@ -321,6 +321,13 @@ The appellant argues failure of identification and lack of motive...`;
             </button>
           </div>
 
+          {/* Centered Sanskrit Motto Badge */}
+          <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center pointer-events-none">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-50/90 border border-amber-300 text-amber-950 text-xs shadow-2xs font-serif tracking-wider">
+              <span className="font-bold text-xs select-none">यतो धर्मस्ततो जयः</span>
+            </div>
+          </div>
+
           {/* Navigation Links */}
           <nav className="flex items-center gap-1 sm:gap-2">
             <button
@@ -345,10 +352,6 @@ The appellant argues failure of identification and lack of motive...`;
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               Live Case Analyzer
             </button>
-
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50/80 border border-amber-200 text-amber-900 text-xs shadow-xs ml-1 font-serif tracking-wide">
-              <span className="font-bold text-[11px]">यतो धर्मस्ततो जयः</span>
-            </div>
           </nav>
         </div>
       </header>
