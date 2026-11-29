@@ -32,6 +32,11 @@ data/processed/*.jsonl
 # Jupyter
 .ipynb_checkpoints/
 
+# Node & Frontend
+frontend/node_modules/
+frontend/.vite/
+.eslintcache
+
 # IDE & OS
 .vscode/
 .idea/
