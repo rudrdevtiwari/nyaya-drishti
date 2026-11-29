@@ -286,10 +286,6 @@ export default function App() {
                 Neural Legal Judgment Prediction & Precedent Search for Indian Courts
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                Powered by <strong>InLegalBERT</strong> with hierarchical document chunking. Evaluates case facts to simultaneously predict appellate verdicts, identify applicable Indian Penal Code (IPC) sections, estimate punishment severity, and retrieve matching precedent rulings.
-              </p>
-
               {/* CTA Buttons */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
@@ -300,16 +296,6 @@ export default function App() {
                   <span>Launch Live Case Analyzer</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-
-                <a
-                  href="https://github.com/rudrdevtiwari/nyaya-drishti"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2"
-                >
-                  <GitBranch className="w-4 h-4 text-slate-500" />
-                  <span>Explore Repository Code</span>
-                </a>
               </div>
 
               {/* Key Highlights Strip */}
@@ -412,9 +398,9 @@ export default function App() {
                   <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
                     Step 01
                   </span>
-                  <h4 className="font-bold text-sm text-slate-900">Input & Leakage Stripping</h4>
+                  <h4 className="font-bold text-sm text-slate-900">Sanitize Case Facts</h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    User inputs case prosecution narrative. Regex and rhetorical boundaries remove concluding orders and dispositions.
+                    Input case facts and automatically strip final operative orders to eliminate label leakage.
                   </p>
                 </div>
 
@@ -424,7 +410,7 @@ export default function App() {
                   </span>
                   <h4 className="font-bold text-sm text-slate-900">Hierarchical Encoding</h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Facts are chunked into 512-token windows with 256 stride. Active chunks are encoded by InLegalBERT and mean-pooled into a 768-D document representation.
+                    Process texts through InLegalBERT in 512-token windows with active chunk mean pooling.
                   </p>
                 </div>
 
@@ -432,9 +418,9 @@ export default function App() {
                   <span className="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
                     Step 03
                   </span>
-                  <h4 className="font-bold text-sm text-slate-900">Multi-Task Decision & Precedents</h4>
+                  <h4 className="font-bold text-sm text-slate-900">Multi-Task Predictions</h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Three joint heads output appeal verdict, penal code charges, and punishment severity, while BM25 retrieves top 3 Supreme Court citations.
+                    Jointly predict the verdict, penal code charges, sentencing bucket, and matching Supreme Court precedents.
                   </p>
                 </div>
               </div>
