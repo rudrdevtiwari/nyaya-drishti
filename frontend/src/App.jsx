@@ -292,28 +292,25 @@ The appellant argues failure of identification and lack of motive...`;
         />
       </div>
 
-      {/* Top Translucent Glass Navbar */}
-      <header className="glass-header sticky top-0 z-50 transition-colors">
+      {/* Top Navbar */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-18 flex items-center justify-between py-2 relative">
-          {/* Logo & Identity with Translucent Glass Panel */}
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveView("landing")}
-              className="group flex items-center gap-3 text-left focus:outline-none p-1 sm:px-2 sm:py-1 rounded-xl transition-all hover:bg-white/50"
+              className="group flex items-center gap-3 text-left focus:outline-none"
             >
-              <div className="p-1 rounded-xl glass-panel group-hover:border-blue-300/80 transition-all shadow-xs">
-                <img
-                  src="/logo.jpg"
-                  alt="Nyaya Drishti Emblem"
-                  className="h-10 w-10 sm:h-11 sm:w-11 object-contain mix-blend-multiply shrink-0 transition-transform group-hover:scale-105"
-                />
-              </div>
+              <img
+                src="/logo.jpg"
+                alt="Nyaya Drishti Emblem"
+                className="h-11 w-11 sm:h-12 sm:w-12 object-contain mix-blend-multiply shrink-0 transition-transform group-hover:scale-105"
+              />
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-lg sm:text-xl text-slate-900 tracking-tight group-hover:text-blue-600 transition-colors">
                     Nyaya Drishti
                   </span>
-                  <span className="text-[10px] font-semibold bg-blue-50/90 text-blue-700 border border-blue-200/80 px-2 py-0.5 rounded-full backdrop-blur-xs">
+                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full">
                     v2.0
                   </span>
                 </div>
@@ -326,7 +323,7 @@ The appellant argues failure of identification and lack of motive...`;
 
           {/* Centered Sanskrit Motto Badge */}
           <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center pointer-events-none">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-50/80 border border-amber-300/80 text-amber-950 text-xs shadow-2xs font-serif tracking-wider backdrop-blur-md">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-50/90 border border-amber-300 text-amber-950 text-xs shadow-2xs font-serif tracking-wider">
               <span className="font-bold text-xs select-none">यतो धर्मस्ततो जयः</span>
             </div>
           </div>
@@ -335,10 +332,10 @@ The appellant argues failure of identification and lack of motive...`;
           <nav className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={() => setActiveView("landing")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeView === "landing"
-                  ? "bg-white/90 text-blue-600 font-bold shadow-xs border border-slate-200/80"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
+                  ? "bg-slate-100 text-blue-600 font-bold"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
               }`}
             >
               Overview
@@ -346,10 +343,10 @@ The appellant argues failure of identification and lack of motive...`;
 
             <button
               onClick={() => setActiveView("workspace")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                 activeView === "workspace"
                   ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-blue-50/80 text-blue-700 hover:bg-blue-100/90 border border-blue-200/80 backdrop-blur-xs"
+                  : "bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200"
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>

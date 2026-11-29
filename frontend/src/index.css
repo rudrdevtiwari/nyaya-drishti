@@ -28,23 +28,6 @@ body {
   background: #94A3B8;
 }
 
-/* Translucent Glassmorphism Styles */
-.glass-header {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03);
-}
-
-.glass-panel {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-}
-
 /* Sequential Staggered Animations */
 @keyframes popIn {
   0% {
