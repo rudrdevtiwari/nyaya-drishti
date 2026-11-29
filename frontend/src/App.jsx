@@ -216,8 +216,8 @@ export default function App() {
               onClick={() => setActiveView("landing")}
               className="flex items-center gap-2.5 text-left focus:outline-none"
             >
-              <div className="h-9 w-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm">
-                <Scale className="h-5 w-5" />
+              <div className="h-10 w-10 rounded-lg overflow-hidden border border-slate-200 bg-white p-0.5 flex items-center justify-center shadow-xs shrink-0">
+                <img src="/logo.jpg" alt="Nyaya Drishti Emblem" className="h-full w-full object-contain" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
@@ -277,11 +277,6 @@ export default function App() {
           {/* Hero Section */}
           <section className="bg-gradient-to-b from-white via-slate-50 to-[#F8FAFC] border-b border-slate-200/80 pt-16 pb-20 px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto text-center space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                <span>NLP Course Project • Indian Supreme Court & High Court Corpora</span>
-              </div>
-
               <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
                 Neural Legal Judgment Prediction & Precedent Search for Indian Courts
               </h1>
@@ -816,7 +811,7 @@ export default function App() {
                 </>
               ) : (
                 <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400">
-                  <Scale className="w-8 h-8 mx-auto text-slate-300 mb-2" />
+                  <img src="/logo.jpg" alt="Nyaya Drishti" className="w-12 h-12 mx-auto opacity-50 mb-2 object-contain" />
                   <p className="text-sm font-medium">Click "Analyze & Predict" to view judgment results</p>
                 </div>
               )}
@@ -829,10 +824,10 @@ export default function App() {
       <footer className="bg-white border-t border-slate-200 py-6 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2 font-medium text-slate-700">
-            <Scale className="w-4 h-4 text-blue-600" />
+            <img src="/logo.jpg" alt="Nyaya Drishti" className="w-5 h-5 object-contain" />
             <span>Nyaya Drishti • Indian Legal Judgment Prediction & Precedent Search</span>
           </div>
-          <div>Academic NLP Course Project • InLegalBERT Multi-Task Framework</div>
+          <div>Indian Judicial Intelligence • InLegalBERT Multi-Task Framework</div>
         </div>
       </footer>
     </div>
