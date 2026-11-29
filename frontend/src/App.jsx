@@ -531,7 +531,7 @@ The appellant argues failure of identification and lack of motive...`;
                 </div>
 
                 {/* Real-World Judicial Particulars Bar */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-500 mb-1">Court / Forum</label>
                     <select
@@ -548,25 +548,12 @@ The appellant argues failure of identification and lack of motive...`;
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <label className="text-[11px] font-semibold text-slate-500">Matter Classification</label>
-                      <span className="text-[10px] text-blue-600 font-semibold flex items-center gap-0.5">
-                        <Sparkles className="w-2.5 h-2.5" />
-                        Auto-Guessed
-                      </span>
-                    </div>
-                    <div className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 flex items-center justify-between truncate shadow-xs">
-                      <span className="truncate">{inferredMatter}</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Case / FIR Number</label>
+                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Case / FIR Reference Number</label>
                     <input
                       type="text"
                       value={caseNumber}
                       onChange={(e) => setCaseNumber(e.target.value)}
-                      placeholder="e.g. Crl.A. 421/1998"
+                      placeholder="e.g. Crl.A. 421/1998 or FIR 248/2023"
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
                     />
                   </div>
