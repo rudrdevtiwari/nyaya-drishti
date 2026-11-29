@@ -274,9 +274,18 @@ export default function App() {
       {/* VIEW 1: LANDING PAGE */}
       {activeView === "landing" && (
         <div className="flex-1 space-y-16 pb-16">
-          {/* Hero Section */}
-          <section className="bg-gradient-to-b from-white via-slate-50 to-[#F8FAFC] border-b border-slate-200/80 pt-16 pb-20 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center space-y-6">
+          {/* Hero Section with Watermark Wallpaper */}
+          <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-[#F8FAFC] border-b border-slate-200/80 pt-16 pb-20 px-4 sm:px-6 lg:px-8">
+            {/* Watermark Logo Wallpaper */}
+            <div className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden">
+              <img
+                src="/logo.jpg"
+                alt=""
+                className="w-[480px] sm:w-[600px] lg:w-[680px] max-w-none object-contain opacity-[0.06] mix-blend-multiply"
+              />
+            </div>
+
+            <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
               <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
                 Neural Legal Judgment Prediction & Precedent Search for Indian Courts
               </h1>
