@@ -751,48 +751,68 @@ The appellant argues failure of identification and lack of motive...`;
                 </div>
               ) : result ? (
                 <>
-                  {/* 1. Clear Verdict Card (Animates In First) */}
+                  {/* 1. Clear Verdict Card (Animates & Pops In First) */}
                   <div
                     key={`verdict-${analysisSeq}`}
-                    className={`rounded-xl border p-5 shadow-xs transition-all animate-fade-in-1 ${
-                      result.outcome_code === 0
-                        ? "bg-rose-50 border-rose-200 text-rose-950"
-                        : "bg-emerald-50 border-emerald-200 text-emerald-950"
+                    className={`relative overflow-hidden rounded-2xl p-6 transition-all animate-pop-in ${
+                      result.outcome_code === 1
+                        ? "bg-gradient-to-br from-emerald-50/95 via-white to-emerald-100/50 border-2 border-emerald-500 shadow-xl shadow-emerald-500/15 ring-4 ring-emerald-500/10 text-emerald-950"
+                        : "bg-gradient-to-br from-rose-50/95 via-white to-rose-100/50 border-2 border-rose-500 shadow-xl shadow-rose-500/15 ring-4 ring-rose-500/10 text-rose-950"
                     }`}
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="space-y-1">
+                    {/* Ambient Glow Halo */}
+                    <div
+                      className={`absolute -right-12 -top-12 w-48 h-48 rounded-full blur-2xl pointer-events-none opacity-50 ${
+                        result.outcome_code === 1 ? "bg-emerald-400" : "bg-rose-400"
+                      }`}
+                    />
+
+                    <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                            {result.outcome_code === 0 ? (
-                              <XCircle className="w-4 h-4 text-rose-600" />
-                            ) : (
+                          <div
+                            className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border shadow-2xs ${
+                              result.outcome_code === 1
+                                ? "bg-emerald-100 text-emerald-900 border-emerald-300"
+                                : "bg-rose-100 text-rose-900 border-rose-300"
+                            }`}
+                          >
+                            {result.outcome_code === 1 ? (
                               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                            ) : (
+                              <XCircle className="w-4 h-4 text-rose-600" />
                             )}
                             <span>Predicted Court Verdict</span>
                           </div>
-                          <span className="text-[11px] font-semibold bg-white/90 text-slate-700 border border-slate-200/80 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 shadow-xs">
+
+                          <span className="text-[11px] font-semibold bg-white/95 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-xs">
                             <Sparkles className="w-3 h-3 text-blue-600" />
                             <span>{result.inferred_matter_type || inferredMatter}</span>
                           </span>
                         </div>
 
-                        <h2 className="text-2xl font-bold tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                           {result.outcome}
                         </h2>
 
-                        <p className="text-xs text-slate-700">
-                          {result.outcome_code === 0
-                            ? "Lower court conviction upheld based on prosecution witness & forensic evidence."
-                            : "Appeal accepted and conviction set aside due to factual or statutory gaps."}
+                        <p className="text-xs sm:text-sm text-slate-700 max-w-lg leading-relaxed font-medium">
+                          {result.outcome_code === 1
+                            ? "Appeal accepted: Conviction or impugned order set aside due to factual or statutory gaps."
+                            : "Lower court conviction upheld based on prosecution witness testimonies & forensic evidence."}
                         </p>
                       </div>
 
-                      <div className="bg-white border border-slate-200 rounded-lg p-3 text-center shrink-0 min-w-[120px] shadow-xs">
-                        <div className="text-xl font-bold font-mono text-slate-900">
+                      <div
+                        className={`bg-white rounded-xl p-4 text-center shrink-0 min-w-[130px] border-2 shadow-md ${
+                          result.outcome_code === 1
+                            ? "border-emerald-300 text-emerald-800"
+                            : "border-rose-300 text-rose-800"
+                        }`}
+                      >
+                        <div className="text-3xl font-black font-mono tracking-tight">
                           {Math.round(result.outcome_confidence * 100)}%
                         </div>
-                        <span className="text-[10px] uppercase font-semibold text-slate-500">
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500">
                           Confidence
                         </span>
                       </div>
