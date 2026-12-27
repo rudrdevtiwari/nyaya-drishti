@@ -732,33 +732,49 @@ The appellant argues failure of identification and lack of motive...`;
             </div>
           )}
 
-          {/* Animated Results Section */}
+          {/* Animated Results Section — Option 2 Supreme Court Heritage Brief */}
           {!loading && result && (
             <div className="space-y-5">
-              {/* Block 1: Verdict Card */}
+              {/* Block 1: Verdict Prediction Brief (Double-Bordered Heritage Frame + Circular SVG Seal) */}
               {(() => {
                 const isAllowed = result.outcome_code === 1;
                 const confPct = Math.round(result.outcome_confidence * 100);
+                const circumference = 2 * Math.PI * 42;
+                const dashOffset = circumference * (1 - confPct / 100);
                 return (
                   <div
                     key={`verdict-${analysisSeq}`}
-                    className={`bg-white rounded-2xl border p-6 sm:p-7 shadow-sm animate-pop-in ${
-                      isAllowed ? "border-emerald-300" : "border-rose-300"
+                    className={`relative overflow-hidden rounded-2xl p-6 sm:p-7 animate-pop-in ${
+                      isAllowed ? "heritage-verdict-allowed" : "heritage-verdict-dismissed"
                     }`}
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                      <div className="space-y-2">
-                        <div className="text-xs font-semibold text-slate-500">
-                          {result.inferred_matter_type || inferredMatter}
+                    {/* Top Brief Header Rule */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#E2D6BE]">
+                      <h2 className="font-heritage font-bold text-lg sm:text-xl text-[#14243E] tracking-tight">
+                        Verdict Prediction Brief
+                      </h2>
+                      <span className="text-[11px] font-semibold bg-[#FFFDF9] text-[#3C352B] border border-[#DDD2BE] px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 shadow-2xs">
+                        <Sparkles className="w-3 h-3 text-[#A67C32]" />
+                        <span>{result.inferred_matter_type || inferredMatter}</span>
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                      {/* Left Verdict Typography */}
+                      <div className="space-y-2.5 flex-1">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A742E]">
+                          Predicted Verdict
                         </div>
-                        <h2
-                          className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                            isAllowed ? "text-emerald-700" : "text-rose-700"
+
+                        <h3
+                          className={`font-heritage text-2xl sm:text-3xl font-extrabold tracking-tight uppercase ${
+                            isAllowed ? "text-[#1E5A38]" : "text-[#8A1F2D]"
                           }`}
                         >
                           {result.outcome}
-                        </h2>
-                        <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
+                        </h3>
+
+                        <p className="text-xs sm:text-[14px] text-[#353C49] leading-relaxed font-medium max-w-2xl">
                           {result.conclusion_rationale ||
                             (isAllowed
                               ? "Appeal accepted: Conviction or impugned order set aside due to factual or statutory gaps."
@@ -766,21 +782,69 @@ The appellant argues failure of identification and lack of motive...`;
                         </p>
                       </div>
 
-                      <div className="sm:text-right shrink-0 sm:pl-6 sm:border-l border-slate-100">
-                        <div
-                          className={`text-4xl font-extrabold font-mono tabular-nums tracking-tight ${
-                            isAllowed ? "text-emerald-700" : "text-rose-700"
-                          }`}
-                        >
-                          <AnimatedCounter
-                            key={`counter-${analysisSeq}`}
-                            target={confPct}
-                            suffix="%"
-                            duration={1400}
-                          />
-                        </div>
-                        <div className="text-xs font-medium text-slate-400 mt-0.5">
-                          Confidence
+                      {/* Right Circular Judicial Seal / Animated Confidence Ring */}
+                      <div className="shrink-0 flex items-center justify-center self-center">
+                        <div className="relative w-32 h-32 flex items-center justify-center">
+                          <svg className="w-32 h-32 -rotate-90" viewBox="0 0 100 100">
+                            <circle
+                              cx="50"
+                              cy="50"
+                              r="47"
+                              fill="#FFFDF9"
+                              stroke="#D9C396"
+                              strokeWidth="1.2"
+                            />
+                            <circle
+                              cx="50"
+                              cy="50"
+                              r="42"
+                              fill="none"
+                              stroke="#ECE3D2"
+                              strokeWidth="5.5"
+                            />
+                            <circle
+                              key={`ring-${analysisSeq}`}
+                              cx="50"
+                              cy="50"
+                              r="42"
+                              fill="none"
+                              stroke={isAllowed ? "#1E5A38" : "#8A1F2D"}
+                              strokeWidth="5.5"
+                              strokeLinecap="round"
+                              strokeDasharray={circumference}
+                              strokeDashoffset={dashOffset}
+                              className="animate-seal-ring"
+                            />
+                            <circle
+                              cx="50"
+                              cy="50"
+                              r="35.5"
+                              fill="none"
+                              stroke="#C9A253"
+                              strokeWidth="0.9"
+                              strokeDasharray="2 2"
+                            />
+                          </svg>
+
+                          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                            <div
+                              className={`text-2xl sm:text-[26px] font-extrabold font-heritage leading-none ${
+                                isAllowed ? "text-[#1E5A38]" : "text-[#8A1F2D]"
+                              }`}
+                            >
+                              <AnimatedCounter
+                                key={`counter-${analysisSeq}`}
+                                target={confPct}
+                                suffix="%"
+                                duration={1400}
+                              />
+                            </div>
+                            <span className="text-[10px] font-semibold text-[#6F6657] leading-tight mt-1">
+                              Confidence
+                              <br />
+                              Score
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -788,23 +852,28 @@ The appellant argues failure of identification and lack of motive...`;
                 );
               })()}
 
-              {/* Block 2 & 3: IPC Sections & Estimated Punishment */}
+              {/* Block 2 & 3: Applicable IPC Sections + Estimated Sentencing Risk */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div
                   key={`sec-card-${analysisSeq}`}
-                  className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3 animate-block-2"
+                  className="heritage-card rounded-2xl p-5 space-y-3 animate-block-2"
                 >
-                  <div className="text-xs font-semibold text-slate-500">
-                    Applicable IPC Sections
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-heritage font-bold text-base text-[#14243E]">
+                      Applicable IPC Sections
+                    </h3>
+                    <BookOpen className="w-4 h-4 text-[#A67C32]" />
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 pt-0.5">
                     {result.sections.map((sec, i) => (
                       <span
                         key={i}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#162B4D] text-[#FAF7F0] border border-[#B8924A]/60 shadow-2xs"
                       >
-                        <span className="font-mono font-bold text-slate-900">{sec.code}</span>
-                        <span className="text-slate-500">{sec.title.split(" ").slice(0, 2).join(" ")}</span>
+                        <span className="font-mono font-bold text-[#F3D89D]">{sec.code}</span>
+                        <span className="text-[#E5E9F0] font-normal">
+                          ({sec.title.split(" ").slice(0, 2).join(" ")})
+                        </span>
                       </span>
                     ))}
                   </div>
@@ -812,77 +881,135 @@ The appellant argues failure of identification and lack of motive...`;
 
                 {(() => {
                   const levelIdx = Math.min(3, Math.max(0, result.punishment_bucket_id ?? 0));
-                  const segColors = ["bg-emerald-600", "bg-amber-500", "bg-orange-500", "bg-rose-600"];
+                  const labels = ["Low", "Moderate", "High", "Severe"];
+                  const segmentColors = [
+                    "bg-[#1E5A38]",
+                    "bg-[#C49A45]",
+                    "bg-[#C76A2E]",
+                    "bg-[#8A1F2D]"
+                  ];
+                  const pinPositions = ["12.5%", "37.5%", "62.5%", "87.5%"];
                   return (
                     <div
                       key={`pun-card-${analysisSeq}`}
-                      className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3 animate-block-3"
+                      className="heritage-card rounded-2xl p-5 space-y-3 animate-block-3"
                     >
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-slate-500">Estimated Sentencing</span>
-                        <span className="font-mono text-slate-400">Level {levelIdx + 1} / 4</span>
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-heritage font-bold text-base text-[#14243E]">
+                          Estimated Sentencing Risk
+                        </h3>
+                        <Clock className="w-4 h-4 text-[#A67C32]" />
                       </div>
-                      <div className="text-sm font-bold text-slate-900">
-                        {result.punishment_label}
-                      </div>
-                      <div className="grid grid-cols-4 gap-1.5 h-1.5">
-                        {[0, 1, 2, 3].map((idx) => (
+
+                      <div className="pt-3 pb-1">
+                        <div className="relative">
                           <div
-                            key={idx}
-                            className={`rounded-full ${
-                              idx <= levelIdx ? segColors[idx] : "bg-slate-100"
-                            }`}
-                          />
-                        ))}
+                            className="absolute -top-4 -translate-x-1/2 transition-all duration-700"
+                            style={{ left: pinPositions[levelIdx] }}
+                          >
+                            <div className="w-3.5 h-3.5 rounded-full bg-[#B8924A] border-2 border-[#FFFDF9] shadow-sm" />
+                          </div>
+
+                          <div className="grid grid-cols-4 gap-1.5 h-2.5">
+                            {[0, 1, 2, 3].map((idx) => (
+                              <div
+                                key={idx}
+                                className={`rounded-full transition-all ${
+                                  idx <= levelIdx ? segmentColors[idx] : "bg-[#E8DFCE]"
+                                }`}
+                              />
+                            ))}
+                          </div>
+
+                          <div className="grid grid-cols-4 gap-1.5 mt-1.5 text-center">
+                            {labels.map((lbl, idx) => (
+                              <span
+                                key={lbl}
+                                className={`text-[10px] font-semibold ${
+                                  idx === levelIdx ? "text-[#14243E] font-bold" : "text-[#8A8070]"
+                                }`}
+                              >
+                                {lbl}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="text-xs font-mono font-semibold text-[#14243E] pt-1 border-t border-[#EFE7D8]">
+                        {result.punishment_label}
                       </div>
                     </div>
                   );
                 })()}
               </div>
 
-              {/* Block 4: Tabbed Evidence, Precedents, Audit */}
+              {/* Block 4: Analytical Deep Dive Tabs Container */}
               <div
                 key={`deepdive-${analysisSeq}`}
-                className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden animate-block-4"
+                className="heritage-card rounded-2xl overflow-hidden animate-block-4"
               >
-                <div className="flex gap-6 px-6 border-b border-slate-200 overflow-x-auto">
-                  {[
-                    { id: "rationales", label: "Evidence Rationales" },
-                    { id: "precedents", label: `Similar Precedents (${result.similar_cases?.length || 0})` },
-                    { id: "leakage", label: "Leakage Audit" }
-                  ].map((tab) => {
-                    const isActive = activeTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`py-3.5 text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap ${
-                          isActive
-                            ? "border-slate-900 text-slate-900"
-                            : "border-transparent text-slate-500 hover:text-slate-800"
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
+                <div className="px-5 pt-5 pb-0 border-b border-[#EAE0CD] bg-[#FBF8F1]/80">
+                  <h3 className="font-heritage font-bold text-base sm:text-lg text-[#14243E] mb-3">
+                    Analytical Deep Dive
+                  </h3>
+                  <div className="flex gap-1 overflow-x-auto">
+                    {[
+                      { id: "rationales", label: "Evidence Rationales", icon: Sparkles },
+                      {
+                        id: "precedents",
+                        label: `Supreme Court Precedents (${result.similar_cases?.length || 0})`,
+                        icon: Search
+                      },
+                      { id: "leakage", label: "Leakage Audit", icon: ShieldCheck }
+                    ].map((tab) => {
+                      const Icon = tab.icon;
+                      const isActive = activeTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveTab(tab.id)}
+                          className={`flex items-center gap-1.5 pb-3 pt-1 px-3 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                            isActive
+                              ? "border-[#B8924A] text-[#14243E]"
+                              : "border-transparent text-[#7C7263] hover:text-[#14243E]"
+                          }`}
+                        >
+                          <Icon
+                            className={`w-3.5 h-3.5 ${
+                              isActive ? "text-[#A67C32]" : "text-[#9B907E]"
+                            }`}
+                          />
+                          <span>{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                <div className="p-6">
+                <div className="p-5">
                   {activeTab === "rationales" && (
-                    <div className="divide-y divide-slate-100">
+                    <div className="space-y-3">
+                      <p className="text-xs text-[#6F6657]">
+                        Key factual statements driving the predicted judicial outcome:
+                      </p>
                       {result.rationales?.map((r, idx) => (
                         <div
                           key={`${analysisSeq}-${r.rank}`}
-                          className="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4 animate-block-item"
-                          style={{ animationDelay: `${0.85 + idx * 0.14}s` }}
+                          className="p-4 rounded-xl bg-[#FDFBF6] border border-[#EAE0CD] border-l-[3.5px] border-l-[#B8924A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-block-item hover:bg-[#FAF5E9] transition-colors"
+                          style={{ animationDelay: `${0.95 + idx * 0.16}s` }}
                         >
-                          <p className="text-sm text-slate-700 leading-relaxed">
-                            “{r.sentence}”
-                          </p>
-                          <span className="font-mono text-xs font-semibold text-slate-500 shrink-0 pt-0.5">
-                            +{(r.importance_score * 100).toFixed(0)}%
+                          <div className="space-y-1 flex-1">
+                            <p className="text-xs sm:text-[13.5px] text-[#1F2937] font-medium leading-relaxed">
+                              &ldquo;{r.sentence}&rdquo;
+                            </p>
+                            <span className="inline-block text-[10px] font-semibold uppercase tracking-wider text-[#8C6B2E]">
+                              Key Evidentiary Finding #{r.rank}
+                            </span>
+                          </div>
+                          <span className="self-start sm:self-center shrink-0 text-[11px] font-mono font-bold text-[#1E5A38] bg-[#EBF6EF] border border-[#BFE0CB] px-2.5 py-1 rounded-md">
+                            +{(r.importance_score * 100).toFixed(0)}% Case Impact
                           </span>
                         </div>
                       ))}
@@ -890,34 +1017,42 @@ The appellant argues failure of identification and lack of motive...`;
                   )}
 
                   {activeTab === "precedents" && (
-                    <div className="divide-y divide-slate-100">
+                    <div className="space-y-3">
+                      <p className="text-xs text-[#6F6657]">
+                        Historical Supreme Court judgments with closest factual &amp; statutory alignment (indexed from 500 SC cases):
+                      </p>
                       {result.similar_cases?.map((c, idx) => (
                         <div
                           key={`${analysisSeq}-${c.id || idx}`}
-                          className="py-4 first:pt-0 last:pb-0 space-y-1.5 animate-block-item"
-                          style={{ animationDelay: `${0.85 + idx * 0.14}s` }}
+                          className="p-4 rounded-xl bg-[#FDFBF6] border border-[#EAE0CD] space-y-2 animate-block-item hover:border-[#C9A253] transition-colors"
+                          style={{ animationDelay: `${0.95 + idx * 0.16}s` }}
                         >
-                          <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <span className="font-semibold text-sm text-slate-900">
-                              {c.title}
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-heritage font-bold text-sm text-[#14243E]">
+                              {idx + 1}. {c.title}
                             </span>
-                            <span className="font-mono text-xs text-slate-400">
-                              {c.year} • Score {c.score}
+                            <span className="text-[11px] font-mono font-semibold text-[#8C6B2E] bg-[#FBF4E4] border border-[#E2CCA0] px-2 py-0.5 rounded-md">
+                              Match Score: {c.score}
                             </span>
                           </div>
-                          <p className="text-sm text-slate-600 leading-relaxed">
-                            {c.facts_snippet}
-                          </p>
-                          <div className="flex items-center justify-between pt-1 text-xs">
-                            <span className="font-mono text-slate-500">
-                              {c.sections?.join(" · ")}
-                            </span>
+                          <p className="text-xs text-[#4B5563] leading-relaxed">{c.facts_snippet}</p>
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-[#EFE7D8]">
+                            <div className="flex flex-wrap gap-1.5">
+                              {c.sections?.map((s, sIdx) => (
+                                <span
+                                  key={sIdx}
+                                  className="font-mono text-[10px] bg-[#162B4D] text-[#FAF7F0] px-2 py-0.5 rounded"
+                                >
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
                             <span
-                              className={`font-semibold ${
-                                c.outcome === 0 ? "text-rose-600" : "text-emerald-600"
+                              className={`font-semibold text-xs ${
+                                c.outcome === 0 ? "text-[#8A1F2D]" : "text-[#1E5A38]"
                               }`}
                             >
-                              {c.outcome === 0 ? "Dismissed" : "Allowed"}
+                              {c.outcome === 0 ? "Appeal Dismissed" : "Appeal Allowed"} ({c.year})
                             </span>
                           </div>
                         </div>
@@ -926,11 +1061,22 @@ The appellant argues failure of identification and lack of motive...`;
                   )}
 
                   {activeTab === "leakage" && (
-                    <div className="space-y-3 animate-block-item" style={{ animationDelay: "0.85s" }}>
-                      <p className="text-sm text-slate-600">
-                        Concluding disposition text is stripped before inference so predictions rely purely on case facts:
-                      </p>
-                      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 whitespace-pre-wrap max-h-56 overflow-y-auto leading-relaxed">
+                    <div className="space-y-3">
+                      <div
+                        key={`leak-banner-${analysisSeq}`}
+                        className="text-xs text-[#1E5A38] bg-[#EBF6EF] border border-[#BFE0CB] p-3 rounded-xl flex items-center gap-2 animate-block-item"
+                        style={{ animationDelay: "0.95s" }}
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#1E5A38] shrink-0" />
+                        <span>
+                          Concluding disposition text was excised so the engine predicts strictly from factual narratives.
+                        </span>
+                      </div>
+                      <div
+                        key={`leak-text-${analysisSeq}`}
+                        className="border border-[#E2D6BE] rounded-xl p-3.5 bg-[#FAF6EC] text-xs font-mono text-[#263143] whitespace-pre-wrap max-h-52 overflow-y-auto animate-block-item leading-relaxed"
+                        style={{ animationDelay: "1.1s" }}
+                      >
                         {result.cleaned_facts}
                       </div>
                     </div>

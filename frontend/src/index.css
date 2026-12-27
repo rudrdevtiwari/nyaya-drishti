@@ -1,8 +1,40 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.font-heritage {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+.heritage-card {
+  background: rgba(255, 253, 249, 0.96);
+  border: 1px solid #E2D7C1;
+  box-shadow: 0 8px 24px -6px rgba(22, 43, 77, 0.06), 0 1px 2px rgba(22, 43, 77, 0.04);
+}
+
+.heritage-verdict-allowed {
+  background: linear-gradient(135deg, #FDFBF7 0%, #F3FAF5 55%, #ECF7F0 100%);
+  border: 2px solid #1E5A38;
+  box-shadow: 0 14px 34px -8px rgba(30, 90, 56, 0.16), inset 0 0 0 5px #FFFDF9, inset 0 0 0 6px rgba(196, 158, 84, 0.65);
+}
+
+.heritage-verdict-dismissed {
+  background: linear-gradient(135deg, #FDFBF7 0%, #FDF3F4 55%, #FAEBEE 100%);
+  border: 2px solid #8A1F2D;
+  box-shadow: 0 14px 34px -8px rgba(138, 31, 45, 0.16), inset 0 0 0 5px #FFFDF9, inset 0 0 0 6px rgba(196, 158, 84, 0.65);
+}
+
+@keyframes sealRingDraw {
+  from {
+    stroke-dashoffset: 264;
+  }
+}
+
+.animate-seal-ring {
+  animation: sealRingDraw 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
 
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
