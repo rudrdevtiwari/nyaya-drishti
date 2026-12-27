@@ -63,15 +63,20 @@ Given the factual statement of an Indian criminal case, this system simultaneous
 ├── src/
 │   ├── __init__.py
 │   ├── config.py               # Constants, hyperparams & IPC mapping
-│   ├── extractors.py           # IPC & punishment regex, leakage removal
+│   ├── prepare_data.py         # Automated Hugging Face IL-TUR / ILDC dataset builder
+│   ├── extractors.py           # ILDC OCR cleaner, multi-IPC regex & leakage removal
 │   ├── dataset.py              # PyTorch Dataset with sliding-window chunking
 │   ├── model.py                # MultiTaskInLegalBERT architecture & joint loss
-│   ├── retrieval.py            # Precedent search (BM25 + Dense Cosine)
-│   ├── explainability.py       # Leave-one-out sentence rationale ranking
+│   ├── inference.py            # Unified neural MultiTaskInLegalBERT + hybrid fallback engine
+│   ├── retrieval.py            # Precedent search (Hybrid Dense Cosine + BM25)
+│   ├── explainability.py       # Batched leave-one-out sentence rationale ranking
 │   ├── evaluate.py             # Accuracy, Macro-F1, Micro-F1, Hamming loss & fairness audit
-│   └── train.py                # Colab T4-ready mixed precision training loop
+│   └── train.py                # Colab T4-ready FP16 mixed-precision training loop
 │
-├── app.py                      # Interactive Gradio web application
+├── frontend/                   # React + Vite + Tailwind web interface
+├── notebooks/                  # Google Colab T4 GPU end-to-end training notebook
+├── api.py                      # FastAPI backend + React frontend server (Port 8000)
+├── app.py                      # Alternative Gradio demo interface (Port 7860)
 ├── requirements.txt            # Python dependencies
 └── README.md
 ```
@@ -87,16 +92,27 @@ cd nyaya-drishti
 pip install -r requirements.txt
 ```
 
-### 2. Run the Interactive Web Demo
+### 2. Build Real Supreme Court Dataset Splits (`train.json`, `val.json`, `test.json`)
 ```bash
-python app.py
-```
-Open `http://localhost:7860` in your web browser.
+# Official IL-TUR CJPE No-Leak criminal subset (~2,500+ cases):
+python -m src.prepare_data --source iltur --max-train 2500 --max-val 500 --max-test 500 --max-precedents 600
 
-### 3. Run Multi-Task Training
-```bash
-python -m src.train --train data/sample_cases.json --val data/sample_cases.json
+# Or full-scale ILDC 35k corpus:
+python -m src.prepare_data --source ildc35k --max-train 15000 --max-val 2000 --max-test 2000 --max-precedents 2000
 ```
+
+### 3. Fine-Tune Multi-Task InLegalBERT (Recommended: Google Colab T4 GPU)
+Open `notebooks/01_NyayaDrishti_Colab_Training.ipynb` in Google Colab (T4 GPU) or run:
+```bash
+python -m src.train --train data/processed/train.json --val data/processed/val.json --test data/processed/test.json --epochs 4
+```
+Place the trained `best_multitask_model.pt` into `checkpoints/` — the live server hot-loads it automatically!
+
+### 4. Launch the Web Application
+```bash
+python api.py
+```
+Open `http://localhost:8000` in your browser.
 
 ---
 

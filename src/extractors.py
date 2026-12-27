@@ -2,35 +2,133 @@ import re
 from typing import List, Tuple, Set
 from src.config import TOP_IPC_SECTIONS, IPC_TO_IDX
 
-# Regex for extracting IPC sections
-IPC_PATTERN = re.compile(
-    r'(?:Section|Sec\.|s\.)\s*(\d+[A-Z]?)\s*(?:of\s*(?:the)?\s*Indian\s*Penal\s*Code|\bIPC\b)',
+# Regex for extracting single and multi-section IPC citations (strictly bounded, O(N), zero cross-statute false positives)
+# Handles: "Section 302 IPC", "Sections 302, 307 and 34 read with Section 120B of the Indian Penal Code", "u/s 302/34 I.P.C."
+IPC_CITATION_SPAN = re.compile(
+    r'(?:Sections?|Secs?\.?|u/s\.?|under\s+Sections?)\s*'
+    r'(\d{1,3}[A-Z]?(?:[\s,/&\-]+(?:and\s+|or\s+|r/w\.?\s+|read\s+with\s+(?:Sections?\s*)?)?\d{1,3}[A-Z]?){0,8})\s*'
+    r'(?:of\s*(?:the\s+)?Indian\s*Penal\s*Code|\bI\.?P\.?C\.?\b)',
     re.IGNORECASE
 )
+IPC_REVERSE_PATTERN = re.compile(
+    r'\bI\.?P\.?C\.?\s*(?:Sections?|Secs?\.?)?\s*(\d{2,3}[A-Z]?)\b',
+    re.IGNORECASE
+)
+SECTION_CODE_TOKEN = re.compile(r'\b(\d{2,3}[A-Z]?)\b', re.IGNORECASE)
+
+_COM_SUFFIX_RE = re.compile(
+    r'^(?:pan(?:y|ies)|plain\w*|pel\w*|pensat\w*|peten\w*|pil\w*|plet\w*|pl(?:y|ied|ies|iance)|plic\w*|pos\w*|pound\w*|prehen\w*|pris\w*|promis\w*|mission\w*|mit\w*|mon\w*|munic\w*|mand\w*|menc\w*|ment\w*|merc\w*|e|es|ing)$',
+    re.I
+)
+_COU_SUFFIX_RE = re.compile(r'^(?:rt\w*|ld|nsel\w*|nt|nts|nted|nting|nter\w*|ntr(?:y|ies)|nt(?:y|ies)|rse\w*|ple\w*|rage\w*)$', re.I)
+_COR_SUFFIX_RE = re.compile(r'^(?:rect\w*|respond\w*|roborat\w*|rupt\w*|pus|poral\w*|porat\w*|ner\w*)$', re.I)
+_COL_SUFFIX_RE = re.compile(r'^(?:lect\w*|leg\w*|lud\w*|lus\w*|lateral\w*|on(?:y|ies)|our\w*)$', re.I)
+_COG_SUFFIX_RE = re.compile(r'^(?:niz\w*|nit\w*|ent\w*)$', re.I)
+_COO_SUFFIX_RE = re.compile(r'^(?:perat\w*|rdinat\w*)$', re.I)
+_COP_SUFFIX_RE = re.compile(r'^(?:y|ies|ied|ying)$', re.I)
+_COV_SUFFIX_RE = re.compile(r'^(?:er\w*|enant\w*|ert\w*)$', re.I)
+
+
+def clean_ildc_text(text: str) -> str:
+    """
+    Repairs the unescaped-regex corruptions present in public ILDC releases
+    (where r'\\bco.' -> 'company' and r'\\bno.' -> 'number' corrupted words such as
+    'companyurt' -> 'court', 'companyviction' -> 'conviction', 'companyplaint' -> 'complaint',
+    'numberice' -> 'notice', 'is number liable' -> 'is not liable').
+    """
+    if not text:
+        return ""
+
+    def _fix_company(match: re.Match) -> str:
+        word = match.group(0)
+        suffix = match.group(1)
+        if word.lower() == "companywide":
+            return word
+        is_cap = word[0].isupper()
+        if _COU_SUFFIX_RE.match(suffix):
+            pref = "cou"
+        elif _COM_SUFFIX_RE.match(suffix):
+            pref = "com"
+        elif _COR_SUFFIX_RE.match(suffix):
+            pref = "cor"
+        elif _COL_SUFFIX_RE.match(suffix):
+            pref = "col"
+        elif _COG_SUFFIX_RE.match(suffix):
+            pref = "cog"
+        elif _COO_SUFFIX_RE.match(suffix):
+            pref = "coo"
+        elif _COP_SUFFIX_RE.match(suffix):
+            pref = "cop"
+        elif _COV_SUFFIX_RE.match(suffix):
+            pref = "cov"
+        else:
+            pref = "con"
+        if is_cap:
+            pref = pref.capitalize()
+        return pref + suffix
+
+    cleaned = re.sub(r'\bcompany([a-z]+)\b', _fix_company, text, flags=re.IGNORECASE)
+
+    def _fix_number_token(match: re.Match) -> str:
+        word = match.group(0)
+        suffix = match.group(1)
+        low_suf = suffix.lower()
+        if low_suf in ("s", "ed", "ing", "less"):
+            return word
+        is_cap = word[0].isupper()
+        if re.match(r'^(?:ice\w*|hing|withstanding|if\w*|abl\w*|ary|aries)$', low_suf):
+            pref = "Not" if is_cap else "not"
+            return pref + suffix
+        if re.match(r'^(?:inat\w*|inee\w*|inal\w*|enclatur\w*)$', low_suf):
+            pref = "Nom" if is_cap else "nom"
+            return pref + suffix
+        if re.match(r'^(?:mal\w*|th\w*|ms?)$', low_suf):
+            pref = "Nor" if is_cap else "nor"
+            return pref + suffix
+        if re.match(r'^(?:el\w*|ember)$', low_suf):
+            pref = "Nov" if is_cap else "nov"
+            return pref + suffix
+        if re.match(r'^(?:adays|here)$', low_suf):
+            pref = "Now" if is_cap else "now"
+            return pref + suffix
+        pref = "No " if is_cap else "no "
+        return pref + suffix
+
+    cleaned = re.sub(r'\bnumber([a-z]+)\b', _fix_number_token, cleaned, flags=re.IGNORECASE)
+
+    # Restore standalone 'not' where auxiliary verb precedes 'number' + verb/adjective
+    cleaned = re.sub(
+        r'\b(is|are|was|were|have|has|had|do|does|did|can|could|would|should|may|might|must|shall|will|being)\s+number\b(?!\s+(?:of|\d))',
+        r'\1 not',
+        cleaned,
+        flags=re.IGNORECASE
+    )
+    cleaned = re.sub(r'[ \t]+', ' ', cleaned)
+    return cleaned.strip()
 
 # Semantic mapping for plain English / normal form text
 SEMANTIC_IPC_PATTERNS = {
     "302": [  # Murder
-        r'\b(?:murder|murdered|killing|killed|strangled|throat\s+(?:slit|cut)|stabbed\s+to\s+death|shot\s+dead|died\s+on\s+the\s+spot|fatal\s+head\s+injury|post-mortem\s+showed\s+skull\s+fracture|cause\s+of\s+death)\b',
-        r'\b(?:inflicted\s+fatal\s+blow|murderous\s+assault|homicidal\s+death)\b'
+        r'\b(?:murder\w*|killing|killed|strangled|throat\s+(?:slit|cut)|stabbed\s+to\s+death|shot\s+dead|died\s+(?:on\s+the\s+spot|due\s+to|from|of\s+injuries)|caus(?:e\s+of|ed|ing)\s+death|fatal\s+(?:head\s+)?injur\w*|homicidal\s+death)\b',
+        r'\b(?:deceased|victim)\b[^.]{0,120}\b(?:skull\s+fractures?|fatal\s+blow|succumbed\s+to\s+injuries)\b'
     ],
     "304": [  # Culpable homicide / rash & negligent act
         r'\b(?:culpable\s+homicide|rash\s+(?:and|&)\s+negligent|hit\s+and\s+run|overspeeding|rammed\s+into|without\s+premeditation|heat\s+of\s+passion|sudden\s+provocation)\b'
     ],
     "304B": [  # Dowry death
-        r'\b(?:dowry\s+death|demanded\s+dowry|burn\s+injuries\s+within\s+7\s+years|unnatural\s+death\s+of\s+(?:wife|bride)|harassed\s+for\s+money\s+and\s+car)\b'
+        r'\b(?:dowry\s+death|demanded\s+dowry|burn\s+injuries\s+within\s+(?:7|seven)\s+years|unnatural\s+death\s+of\s+(?:wife|bride)|harassed\s+for\s+money\s+and\s+car)\b'
     ],
     "307": [  # Attempt to murder
-        r'\b(?:attempt\s+to\s+(?:murder|kill)|tried\s+to\s+kill|shot\s+at|fired\s+at|inflicted\s+critical\s+wounds|survived\s+(?:the\s+)?attack|emergency\s+surgery)\b'
+        r'\b(?:attempt\w*\s+to\s+(?:murder|kill)|tried\s+to\s+kill|shot\s+at|fired\s+at|inflicted\s+critical\s+wounds?|survived\s+(?:the\s+)?attack|emergency\s+surgery)\b'
     ],
     "323": [  # Voluntarily causing hurt
         r'\b(?:slapped|punched|kicked|minor\s+injuries|simple\s+hurt|assaulted\s+with\s+bare\s+hands)\b'
     ],
     "324": [  # Causing hurt by dangerous weapon
-        r'\b(?:stabbed\s+with\s+knife|hit\s+with\s+iron\s+rod|attacked\s+with\s+sharp\s+weapon|blade|sword|dagger)\b'
+        r'\b(?:stabbed\s+with|hit\s+with\s+(?:an?\s+)?iron\s+rod|armed\s+with\s+(?:an?\s+)?(?:iron\s+rod|knife|sword|axe|dagger)|attacked\s+with\s+(?:a\s+)?sharp\s+weapon)\b'
     ],
     "325": [  # Grievous hurt
-        r'\b(?:grievous\s+hurt|fracture|broken\s+(?:bone|arm|leg|jaw)|permanent\s+disfigurement|loss\s+of\s+eye|loss\s+of\s+tooth)\b'
+        r'\b(?:grievous\s+hurt|fractures?|broken\s+(?:bones?|arm|leg|jaw|ribs?)|permanent\s+disfigurement|loss\s+of\s+(?:eye|tooth))\b'
     ],
     "376": [  # Rape
         r'\b(?:rape|raped|sexual\s+assault|forced\s+(?:sexual\s+)?intercourse|without\s+consent|outraged\s+her\s+modesty)\b'
@@ -61,81 +159,110 @@ SEMANTIC_IPC_PATTERNS = {
 
 # Regex markers for trimming operative disposition to avoid label leakage
 DISPOSITION_MARKERS = [
-    r'\b(?:IN\s+THE\s+RESULT|IN\s+VIEW\s+OF\s+THE\s+ABOVE|FOR\s+THE\s+REASONS\s+STATED)\b',
-    r'\b(?:THE\s+APPEAL\s+IS\s+(?:ALLOWED|DISMISSED|ACCEPTED|REJECTED))\b',
-    r'\b(?:ACCORDINGLY[,\s]+THE\s+CONVICTION)\b',
+    r'\b(?:IN\s+THE\s+RESULT|IN\s+VIEW\s+OF\s+THE\s+ABOVE|FOR\s+THE\s+REASONS\s+(?:STATED|AFORESAID))\b',
+    r'\b(?:THE\s+APPEALS?\s+(?:IS|ARE)\s+(?:HEREBY\s+)?(?:ALLOWED|DISMISSED|ACCEPTED|REJECTED))\b',
+    r'\b(?:ACCORDINGLY[,\s]+THE\s+(?:CONVICTION|APPEALS?))\b',
     r'\b(?:OPERATIVE\s+ORDER|FINAL\s+ORDER|ORDER\s+ACCORDINGLY)\b',
-    r'\b(?:WE\s+DIRECT\s+THAT|ORDERED\s+THAT|CRIMINAL\s+APPEAL\s+STANDS)\b'
+    r'\b(?:WE\s+DIRECT\s+THAT|ORDERED\s+THAT|CRIMINAL\s+APPEALS?\s+STANDS?)\b',
+    r'\b(?:CONSEQUENTLY[,\s]+THE\s+IMPUGNED\s+JUDGMENT)\b'
 ]
 
 PUNISHMENT_PATTERNS = {
     3: [
         re.compile(r'\blife\s+imprisonment\b', re.I),
+        re.compile(r'\bimprisonment\s+for\s+life\b', re.I),
         re.compile(r'\bdeath\s+(?:sentence|penalty)\b', re.I),
         re.compile(r'\bcapital\s+punishment\b', re.I)
     ],
     2: [
-        re.compile(r'\b(?:rigorous\s+imprisonment|RI|imprisonment)\s+for\s+(?:[3-9]|10)\s+years\b', re.I),
-        re.compile(r'\bsentenced\s+to\s+(?:[3-9]|10)\s+years\b', re.I),
-        re.compile(r'\b(?:seven|five|ten|four)\s+years\s+rigorous\s+imprisonment\b', re.I)
+        re.compile(r'\b(?:rigorous\s+imprisonment|R\.?I\.?|imprisonment)\s+for\s+(?:a\s+period\s+of\s+)?(?:[3-9]|10|three|four|five|six|seven|eight|nine|ten)\s+years\b', re.I),
+        re.compile(r'\bsentenced\s+(?:him\s+|them\s+)?to\s+(?:undergo\s+)?(?:R\.?I\.?\s+for\s+)?(?:[3-9]|10|three|four|five|six|seven|eight|nine|ten)\s+years\b', re.I),
+        re.compile(r'\b(?:three|four|five|six|seven|eight|nine|ten)\s+years[\'\s]+(?:rigorous\s+)?imprisonment\b', re.I)
     ],
     1: [
-        re.compile(r'\b(?:rigorous\s+imprisonment|RI|imprisonment)\s+for\s+(?:1|2|one|two)\s+years?\b', re.I),
-        re.compile(r'\b(?:six|three)\s+months\s+(?:rigorous\s+)?imprisonment\b', re.I),
+        re.compile(r'\b(?:rigorous\s+imprisonment|simple\s+imprisonment|R\.?I\.?|S\.?I\.?|imprisonment)\s+for\s+(?:a\s+period\s+of\s+)?(?:1|2|one|two)\s+years?\b', re.I),
+        re.compile(r'\b(?:[1-9]|1[0-8]|three|six|nine|twelve)\s+months[\'\s]+(?:rigorous\s+|simple\s+)?imprisonment\b', re.I),
         re.compile(r'\bsentenced\s+to\s+(?:1|2|one|two)\s+years?\b', re.I)
     ],
     0: [
         re.compile(r'\bacquitted\b', re.I),
-        re.compile(r'\bconviction\s+is\s+set\s+aside\b', re.I),
-        re.compile(r'\bfine\s+of\s+rs\.?\s*\d+\b', re.I),
+        re.compile(r'\bconviction\s+(?:and\s+sentence\s+)?(?:is|are)\s+set\s+aside\b', re.I),
+        re.compile(r'\bfine\s+of\s+rs\.?\s*[\d,]+\b', re.I),
         re.compile(r'\bonly\s+a\s+fine\b', re.I)
     ]
 }
 
 def remove_label_leakage(text: str) -> str:
     """
-    Strips the concluding disposition / operative order from the raw judgment text
-    to avoid label leakage where the verdict is explicitly stated.
+    Cleans ILDC artifacts and strips the concluding disposition / operative order
+    from raw judgment text to prevent label leakage where the verdict is explicitly stated.
     """
+    text = clean_ildc_text(text)
     earliest_idx = len(text)
-    
+
     for pattern in DISPOSITION_MARKERS:
         for match in re.finditer(pattern, text, re.IGNORECASE):
-            # Only consider markers appearing in the latter half of the judgment
-            if match.start() > len(text) * 0.4:
+            # Consider operative disposition markers appearing in the latter 65% of the text
+            if match.start() > len(text) * 0.35:
                 if match.start() < earliest_idx:
                     earliest_idx = match.start()
-                    
+
     cleaned = text[:earliest_idx].strip()
-    # Fallback heuristic: If no marker found, drop the last 15% of the judgment
-    if earliest_idx == len(text) and len(text) > 1000:
+    # Fallback heuristic for long court judgments (>1,200 chars) without explicit markers: drop final 15%
+    if earliest_idx == len(text) and len(text) > 1200:
         cleaned = text[:int(len(text) * 0.85)].strip()
-        
+
     return cleaned
 
-def extract_ipc_sections(text: str) -> List[str]:
+def extract_formal_ipc_sections(text: str, include_common_intention: bool = False) -> List[str]:
+    """
+    Strictly extracts explicit statutory IPC section citations (e.g. 'Sections 302/34 IPC',
+    'Section 498A and 304B of the Indian Penal Code') without semantic fallback.
+    Ideal for building clean ground-truth multi-task datasets.
+    """
+    text = clean_ildc_text(text)
+    allowed = set(TOP_IPC_SECTIONS) | ({"34"} if include_common_intention else set())
+    found: Set[str] = set()
+
+    for span_match in IPC_CITATION_SPAN.finditer(text):
+        span_body = span_match.group(1)
+        for token in SECTION_CODE_TOKEN.findall(span_body):
+            code = token.upper()
+            if code in allowed:
+                found.add(code)
+
+    for rev_match in IPC_REVERSE_PATTERN.finditer(text):
+        code = rev_match.group(1).upper()
+        if code in allowed:
+            found.add(code)
+
+    return sorted(list(found))
+
+def extract_ipc_sections(text: str, formal_only: bool = False) -> List[str]:
     """
     Extracts top standardized IPC sections from text, handling both:
-    1. Formal statutory citations (e.g. 'Section 302 of IPC')
-    2. Plain-language / normal form criminal fact descriptions.
+    1. Formal statutory citations (including multi-section 'Sections 302/34 IPC')
+    2. Plain-language / normal form criminal fact descriptions (unless formal_only=True).
     """
-    matches = set(IPC_PATTERN.findall(text))
-    filtered = [sec.upper() for sec in matches if sec.upper() in TOP_IPC_SECTIONS]
-    
-    # If explicit citations not found or few, supplement with semantic NLP matching
+    text = clean_ildc_text(text)
+    filtered = extract_formal_ipc_sections(text, include_common_intention=not formal_only)
+    if formal_only:
+        return filtered
+
+    # Supplement with semantic NLP matching for plain-English descriptions
     for sec_code, patterns in SEMANTIC_IPC_PATTERNS.items():
         if sec_code not in filtered:
             for pat in patterns:
                 if re.search(pat, text, re.IGNORECASE):
                     filtered.append(sec_code)
                     break
-                    
+
     # Common legal co-occurrences in Indian criminal law
     if any(s in filtered for s in ["302", "307", "392", "395"]) and "34" not in filtered:
         if re.search(r'\b(?:along with|together|co-accused|both|group|accomplice)\b', text, re.I):
             filtered.append("34")
 
-    # If still completely empty on generic dispute text, default to basic offenses
+    # Fallback on generic dispute text
     if not filtered:
         if re.search(r'\b(?:fight|quarrel|attack|hit|beat)\b', text, re.I):
             filtered = ["323", "504"]
@@ -143,7 +270,7 @@ def extract_ipc_sections(text: str) -> List[str]:
             filtered = ["420", "406"]
         else:
             filtered = ["323"]
-            
+
     return sorted(list(set(filtered)))
 
 def analyze_evidentiary_merits(text: str, sections: List[str]) -> dict:
