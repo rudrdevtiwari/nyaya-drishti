@@ -594,31 +594,40 @@ The appellant argues failure of identification and lack of motive...`;
         <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
           {/* 2-Column Formal Judicial Dossier Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left Column (42%): Case Docket & Facts Narrative */}
+            {/* Left Column (42%): Refined Case Docket & Facts Composer */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="heritage-card rounded-2xl p-5 sm:p-6 space-y-5">
+              <div className="heritage-card rounded-2xl border-t-[3px] border-t-[#162B4D] p-5 space-y-4">
                 {/* Dossier Header */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-[#EAE0CD]">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EAE0CD]">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-[#FBF5E8] border border-[#DFCCA3] flex items-center justify-center shrink-0">
                       <Scale className="w-4 h-4 text-[#A67C32]" />
                     </div>
-                    <h1 className="font-heritage font-bold text-lg sm:text-xl text-[#14243E] tracking-tight">
-                      Case Docket & Facts Narrative
-                    </h1>
+                    <div>
+                      <h1 className="font-heritage font-bold text-base sm:text-lg text-[#14243E] leading-tight">
+                        Case Docket &amp; Facts Narrative
+                      </h1>
+                      <p className="text-[11px] text-[#7C7263]">
+                        Supports formal briefs &amp; plain-English narratives
+                      </p>
+                    </div>
                   </div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF6EF] border border-[#C6E3D0] text-[10px] font-bold uppercase tracking-wider text-[#1E5A38] shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1E5A38] animate-pulse" />
+                    Ready
+                  </span>
                 </div>
 
                 {/* Court & FIR Reference Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#5B5449] mb-1.5">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#6E6455] mb-1">
                       Court / Forum
                     </label>
                     <select
                       value={court}
                       onChange={(e) => setCourt(e.target.value)}
-                      className="w-full bg-[#FFFDF9] border border-[#DDD2BE] rounded-lg px-3 py-2 text-xs text-[#1D2B42] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30 focus:border-[#B8924A] font-medium transition-all"
+                      className="w-full bg-[#FBF9F4] hover:bg-white border border-[#DFD4BE] rounded-xl px-3 py-2 text-xs text-[#14243E] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#B8924A]/25 focus:border-[#B8924A] font-medium transition-all"
                     >
                       <option>Supreme Court of India</option>
                       <option>High Court of Delhi</option>
@@ -629,81 +638,79 @@ The appellant argues failure of identification and lack of motive...`;
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#5B5449] mb-1.5">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#6E6455] mb-1">
                       FIR / Case Reference
                     </label>
                     <input
                       type="text"
                       value={caseNumber}
                       onChange={(e) => setCaseNumber(e.target.value)}
-                      placeholder="e.g. Crl.A. No. 1482 / 2024"
-                      className="w-full bg-[#FFFDF9] border border-[#DDD2BE] rounded-lg px-3 py-2 text-xs text-[#1D2B42] placeholder:text-[#9E9484] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30 focus:border-[#B8924A] font-mono transition-all"
+                      placeholder="e.g. Crl.A. 1482 / 2024"
+                      className="w-full bg-[#FBF9F4] hover:bg-white border border-[#DFD4BE] rounded-xl px-3 py-2 text-xs text-[#14243E] placeholder:text-[#A39988] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#B8924A]/25 focus:border-[#B8924A] font-mono transition-all"
                     />
                   </div>
                 </div>
 
-                {/* Quick Outline & Pleading Utilities */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-[#5B5449]">
-                      Quick Outline & Dossier Tools
-                    </span>
-                    <span className="text-[11px] font-mono text-[#7C7263]">
-                      {wordCount} words • ~{estTokens} tokens
+                {/* Unified Document Composer Box */}
+                <div className="rounded-xl border border-[#DDD2BE] bg-[#FBF9F4] overflow-hidden focus-within:bg-[#FFFDF9] focus-within:border-[#B8924A] focus-within:ring-2 focus-within:ring-[#B8924A]/20 transition-all shadow-2xs">
+                  {/* Composer Top Toolbar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#F5EFE2]/80 border-b border-[#E5DAC5]">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <input
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleFileUpload}
+                        accept=".txt,.text,.md"
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleLoadBenchmark}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#162B4D] hover:bg-[#1E3A68] text-[#FAF7F0] font-semibold text-[11px] transition-colors"
+                        title="Load standard Supreme Court criminal appeal benchmark"
+                      >
+                        <span>Bench Dossier</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleInsertTemplate}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFFDF9] hover:bg-white text-[#2C3A50] border border-[#DDD2BE] font-medium text-[11px] transition-colors"
+                        title="Insert standard Indian criminal pleading sections"
+                      >
+                        <FilePlus className="w-3 h-3 text-[#9B732D]" />
+                        <span>Outline</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFFDF9] hover:bg-white text-[#2C3A50] border border-[#DDD2BE] font-medium text-[11px] transition-colors"
+                        title="Upload plain text FIR, charge-sheet, or trial brief"
+                      >
+                        <Upload className="w-3 h-3 text-[#9B732D]" />
+                        <span>Upload</span>
+                      </button>
+
+                      {caseInput.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setCaseInput("")}
+                          className="inline-flex items-center px-2 py-1 rounded-md text-[11px] font-medium text-[#8A1F2D] hover:bg-[#FAEBEE] transition-colors"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+
+                    <span className="text-[10px] font-mono text-[#7C7263]">
+                      {wordCount}w • ~{estTokens}t
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <input
-                      type="file"
-                      ref={fileInputRef}
-                      onChange={handleFileUpload}
-                      accept=".txt,.text,.md"
-                      className="hidden"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleLoadBenchmark}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#162B4D] hover:bg-[#1E3A68] text-[#FAF7F0] font-semibold text-[11px] transition-colors shadow-2xs"
-                      title="Load standard Supreme Court criminal appeal benchmark"
-                    >
-                      <span>Load Bench Dossier</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleInsertTemplate}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBF7EE] hover:bg-[#F3EBD9] text-[#2C3A50] border border-[#DFD3BC] font-medium text-[11px] transition-colors"
-                      title="Insert standard Indian criminal pleading sections"
-                    >
-                      <FilePlus className="w-3 h-3 text-[#9B732D]" />
-                      <span>Pleading Outline</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBF7EE] hover:bg-[#F3EBD9] text-[#2C3A50] border border-[#DFD3BC] font-medium text-[11px] transition-colors"
-                      title="Upload plain text FIR, charge-sheet, or trial brief"
-                    >
-                      <Upload className="w-3 h-3 text-[#9B732D]" />
-                      <span>Upload FIR</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setCaseInput("")}
-                      className="inline-flex items-center px-2.5 py-1.5 rounded-full text-[11px] font-medium text-[#7C7263] hover:text-[#14243E] hover:bg-[#F3EBD9]/70 transition-colors"
-                    >
-                      Clear
-                    </button>
-                  </div>
-                </div>
-
-                {/* Lined Parchment Legal Text Area */}
-                <div>
+                  {/* Clean Velvety Textarea */}
                   <textarea
-                    rows={11}
+                    rows={8}
                     value={caseInput}
                     onChange={(e) => setCaseInput(e.target.value)}
                     onKeyDown={(e) => {
@@ -711,48 +718,44 @@ The appellant argues failure of identification and lack of motive...`;
                         handlePredict();
                       }
                     }}
-                    placeholder="Enter or paste case facts in formal legal brief format or plain English (prosecution narrative, witness statements PW-1..PW-N, medical post-mortem report, recoveries, defense arguments)..."
+                    placeholder="Paste case facts, witness testimonies (PW-1..PW-N), medical findings, or describe the incident in plain English..."
                     aria-label="Case Facts and Evidence Text"
-                    className="heritage-textarea w-full rounded-xl border border-[#DDD2BE] px-3.5 py-2.5 text-xs sm:text-[13px] text-[#1D2432] placeholder:text-[#9A9080] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30 focus:border-[#B8924A] transition-all resize-y font-sans"
+                    className="heritage-textarea w-full bg-transparent px-3.5 py-3 text-xs sm:text-[13px] text-[#1D2432] placeholder:text-[#9A9080] focus:outline-none resize-y font-sans"
                   />
-                  <div className="flex items-center justify-between mt-1.5 text-[11px] text-[#7C7263]">
-                    <span>
-                      Press{" "}
-                      <kbd className="font-mono bg-[#FBF7EE] border border-[#DDD2BE] px-1.5 py-0.5 rounded text-[#374151]">
-                        Ctrl + Enter
-                      </kbd>{" "}
-                      to analyze
-                    </span>
-                    {caseInput.length < 20 && caseInput.length > 0 && (
-                      <span className="text-[#9F1239] font-medium">Minimum 20 characters required</span>
-                    )}
-                  </div>
-                </div>
 
-                {/* Bottom Action Bar */}
-                <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE0CD]">
-                  <button
-                    type="button"
-                    onClick={() => handlePredict()}
-                    disabled={loading || caseInput.trim().length < 20}
-                    className="heritage-btn-navy px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-[#FAF7F0] transition-all disabled:opacity-50 flex items-center gap-2 active:scale-[0.99]"
-                  >
-                    {loading ? (
-                      <>
-                        <RotateCcw className="w-4 h-4 animate-spin text-[#E5C17B]" />
-                        <span>Analyzing with InLegalBERT...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Gavel className="w-4 h-4 text-[#E5C17B]" />
-                        <span>Analyze & Predict Case Outcome</span>
-                      </>
-                    )}
-                  </button>
+                  {/* Composer Bottom Action Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-[#F5EFE2]/60 border-t border-[#E5DAC5]">
+                    <div className="text-[11px] text-[#7C7263]">
+                      {caseInput.length < 20 && caseInput.length > 0 ? (
+                        <span className="text-[#9F1239] font-medium">Minimum 20 characters required</span>
+                      ) : (
+                        <span>
+                          <kbd className="font-mono bg-[#FFFDF9] border border-[#DDD2BE] px-1.5 py-0.5 rounded text-[10px] text-[#374151]">
+                            Ctrl + Enter
+                          </kbd>{" "}
+                          to run
+                        </span>
+                      )}
+                    </div>
 
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F7F2E6] border border-[#E2D6BE] text-[11px] font-medium text-[#5A5346]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#1E5A38]" />
-                    <span>System Status: Ready</span>
+                    <button
+                      type="button"
+                      onClick={() => handlePredict()}
+                      disabled={loading || caseInput.trim().length < 20}
+                      className="heritage-btn-navy px-4 py-2 rounded-lg text-xs font-semibold text-[#FAF7F0] transition-all disabled:opacity-45 disabled:cursor-not-allowed flex items-center gap-2 active:scale-[0.98]"
+                    >
+                      {loading ? (
+                        <>
+                          <RotateCcw className="w-3.5 h-3.5 animate-spin text-[#E5C17B]" />
+                          <span>Analyzing...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Gavel className="w-3.5 h-3.5 text-[#E5C17B]" />
+                          <span>Analyze &amp; Predict</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1161,34 +1164,110 @@ The appellant argues failure of identification and lack of motive...`;
                   </div>
                 </>
               ) : (
-                /* Empty / Ready Dossier State */
-                <div className="heritage-card rounded-2xl p-12 text-center space-y-4">
-                  <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FBF5E8] border border-[#DFCCA3] flex items-center justify-center shadow-xs">
-                    <img
-                      src="/logo.jpg"
-                      alt="Nyaya Drishti"
-                      className="w-11 h-11 object-contain mix-blend-multiply opacity-85"
-                    />
+                /* Resting / Ready Heritage Briefing State */
+                <div className="heritage-card rounded-2xl p-6 sm:p-8 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b border-[#EAE0CD]">
+                    <div className="w-14 h-14 rounded-2xl bg-[#FBF5E8] border border-[#DFCCA3] flex items-center justify-center shrink-0 shadow-2xs">
+                      <img
+                        src="/logo.jpg"
+                        alt="Nyaya Drishti"
+                        className="w-10 h-10 object-contain mix-blend-multiply opacity-90"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9A742E]">
+                        Supreme Court Multi-Task Engine
+                      </div>
+                      <h2 className="font-heritage text-xl sm:text-2xl font-bold text-[#14243E]">
+                        Awaiting Case Dossier
+                      </h2>
+                      <p className="text-xs text-[#6B6254] leading-relaxed">
+                        Enter case facts on the left or pick a sample scenario below to generate an animated Verdict Prediction Brief.
+                      </p>
+                    </div>
                   </div>
-                  <div className="space-y-1.5">
-                    <h2 className="font-heritage text-xl font-bold text-[#14243E]">
-                      Judicial Intelligence Engine Ready
-                    </h2>
-                    <p className="text-xs sm:text-sm text-[#6B6254] max-w-md mx-auto leading-relaxed">
-                      Enter case facts in formal legal brief format or plain English on the left, then click{" "}
-                      <strong className="text-[#14243E]">&ldquo;Analyze &amp; Predict Case Outcome&rdquo;</strong> to generate a full Verdict Prediction Brief.
-                    </p>
+
+                  {/* 3-Column Output Preview Strip */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="p-3.5 rounded-xl bg-[#FAF6EC] border border-[#E6DAC4] space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#14243E]">
+                        <Gavel className="w-3.5 h-3.5 text-[#A67C32]" />
+                        <span>Verdict &amp; Seal</span>
+                      </div>
+                      <p className="text-[11px] text-[#6F6657] leading-relaxed">
+                        Allowed vs. Dismissed ruling with animated confidence gauge.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-[#FAF6EC] border border-[#E6DAC4] space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#14243E]">
+                        <BookOpen className="w-3.5 h-3.5 text-[#A67C32]" />
+                        <span>IPC &amp; Sentencing</span>
+                      </div>
+                      <p className="text-[11px] text-[#6F6657] leading-relaxed">
+                        Top-15 statutory charges &amp; 4-level punishment risk meter.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-[#FAF6EC] border border-[#E6DAC4] space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#14243E]">
+                        <Search className="w-3.5 h-3.5 text-[#A67C32]" />
+                        <span>500 SC Precedents</span>
+                      </div>
+                      <p className="text-[11px] text-[#6F6657] leading-relaxed">
+                        Ranked evidence quotes &amp; matched Supreme Court rulings.
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-medium text-[#5A5346]">
-                    <span className="px-3 py-1 rounded-full bg-[#FBF7EE] border border-[#E2D6BE]">
-                      Verdict &amp; Confidence Seal
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#FBF7EE] border border-[#E2D6BE]">
-                      Top-15 IPC Mapping
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#FBF7EE] border border-[#E2D6BE]">
-                      500 SC Precedents Indexed
-                    </span>
+
+                  {/* Quick-Test Scenarios */}
+                  <div className="space-y-2.5 pt-1">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7C7263]">
+                      Or Try a Quick Scenario
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {[
+                        {
+                          title: "Fatal Assault (IPC 302)",
+                          tag: "Conviction",
+                          ref: "Crl.A. 421 / 1998",
+                          text: DEFAULT_BENCHMARK_FACTS
+                        },
+                        {
+                          title: "Hostile Witnesses",
+                          tag: "Acquittal",
+                          ref: "Crl.A. 1482 / 2024",
+                          text: "The police accused the appellant of murder during a robbery. However, both prosecution eyewitnesses PW-1 and PW-2 turned hostile and failed to identify him in court. No crime weapon or stolen cash was recovered under Section 27, medical evidence contradicts the prosecution timeline, and the appellant substantiated an alibi."
+                        },
+                        {
+                          title: "Job Scam (Plain Text)",
+                          tag: "IPC 420",
+                          ref: "FIR 248 / 2024",
+                          text: "He took 15 lakh rupees from the complainant promising to arrange a government railway job using a fake appointment letter and forged department stamps. Later he switched off his phone and refused to return the money."
+                        }
+                      ].map((sc) => (
+                        <button
+                          key={sc.title}
+                          type="button"
+                          onClick={() => {
+                            setCaseNumber(sc.ref);
+                            setCaseInput(sc.text);
+                            handlePredict(sc.text);
+                          }}
+                          className="group text-left p-3 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF3E3] border border-[#E2D6BE] hover:border-[#B8924A] transition-all space-y-1 shadow-2xs"
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-xs font-bold text-[#14243E] group-hover:text-[#0F1E36]">
+                              {sc.title}
+                            </span>
+                            <ChevronRight className="w-3.5 h-3.5 text-[#A67C32] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                          </div>
+                          <span className="inline-block text-[10px] font-semibold text-[#8C6B2E] bg-[#FBF4E4] border border-[#E5D3AD] px-2 py-0.5 rounded-full">
+                            {sc.tag}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}

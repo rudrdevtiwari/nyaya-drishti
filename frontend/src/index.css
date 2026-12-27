@@ -42,10 +42,8 @@
 }
 
 .heritage-textarea {
-  background-color: #FFFDF9;
-  background-image: linear-gradient(to bottom, transparent 27px, rgba(212, 198, 172, 0.35) 28px);
-  background-size: 100% 28px;
-  line-height: 28px;
+  background-color: #FBF9F4;
+  line-height: 1.65;
 }
 
 @keyframes sealRingDraw {
