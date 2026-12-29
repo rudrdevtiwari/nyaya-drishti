@@ -387,80 +387,60 @@ The appellant argues failure of identification and lack of motive...`;
           </section>
 
           {/* Core Capabilities Section */}
-          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div className="text-center space-y-1.5 max-w-xl mx-auto">
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-wider bg-blue-50 border border-blue-200 px-3 py-0.5 rounded-full">
-                System Pillars
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          <section className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-slate-200">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Core Capabilities
               </h2>
+              <p className="text-xs sm:text-sm text-slate-500">
+                Built for long-form Indian criminal jurisprudence.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {/* Pillar 1 */}
-              <div className="bg-white/90 backdrop-blur-xs border border-slate-200 rounded-xl p-4 shadow-xs hover:border-blue-400 transition-colors space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="h-9 w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                    <Layers className="w-4 h-4" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/90 bg-white/85 backdrop-blur-xs border border-slate-200 rounded-xl">
+              {[
+                {
+                  num: "01",
+                  title: "Multi-Task Learning",
+                  desc: "Predicts appeal outcome, applicable IPC sections, and sentencing severity in a single forward pass.",
+                  meta: "3 Joint Heads"
+                },
+                {
+                  num: "02",
+                  title: "Leakage Shield",
+                  desc: "Strips concluding operative orders before encoding so predictions rely strictly on case facts.",
+                  meta: "Fact-Only Input"
+                },
+                {
+                  num: "03",
+                  title: "Sentence Rationales",
+                  desc: "Ranks the specific witness testimonies and forensic findings that carry the largest weight.",
+                  meta: "Leave-One-Out XAI"
+                },
+                {
+                  num: "04",
+                  title: "Precedent Search",
+                  desc: "Retrieves the closest historical Supreme Court rulings using BM25 and dense cosine similarity.",
+                  meta: "Supreme Court Corpus"
+                }
+              ].map((item) => (
+                <div key={item.num} className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+                  <div className="space-y-2">
+                    <span className="font-mono text-[11px] font-medium text-slate-400">
+                      {item.num}
+                    </span>
+                    <h3 className="font-semibold text-[15px] text-slate-900 tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
-                  <span className="text-[10px] font-mono font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200">
-                    3 Heads
-                  </span>
-                </div>
-                <h3 className="font-bold text-sm text-slate-900">Multi-Task Learning</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Predicts verdict, IPC charges, and sentencing severity in one pass.
-                </p>
-              </div>
-
-              {/* Pillar 2 */}
-              <div className="bg-white/90 backdrop-blur-xs border border-slate-200 rounded-xl p-4 shadow-xs hover:border-emerald-400 transition-colors space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="h-9 w-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                    <ShieldCheck className="w-4 h-4" />
+                  <div className="pt-3 border-t border-slate-100 text-[11px] font-medium text-slate-400">
+                    {item.meta}
                   </div>
-                  <span className="text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200">
-                    Clean Facts
-                  </span>
                 </div>
-                <h3 className="font-bold text-sm text-slate-900">Leakage Shield</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Strips operative orders to enforce strict fact-only legal deduction.
-                </p>
-              </div>
-
-              {/* Pillar 3 */}
-              <div className="bg-white/90 backdrop-blur-xs border border-slate-200 rounded-xl p-4 shadow-xs hover:border-purple-400 transition-colors space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="h-9 w-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <span className="text-[10px] font-mono font-bold bg-purple-50 text-purple-700 px-2 py-0.5 rounded border border-purple-200">
-                    XAI
-                  </span>
-                </div>
-                <h3 className="font-bold text-sm text-slate-900">Sentence Rationales</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Highlights the exact witness and forensic evidence driving the ruling.
-                </p>
-              </div>
-
-              {/* Pillar 4 */}
-              <div className="bg-white/90 backdrop-blur-xs border border-slate-200 rounded-xl p-4 shadow-xs hover:border-amber-400 transition-colors space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="h-9 w-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-                    <Search className="w-4 h-4" />
-                  </div>
-                  <span className="text-[10px] font-mono font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-200">
-                    34.8K Corpus
-                  </span>
-                </div>
-                <h3 className="font-bold text-sm text-slate-900">Precedent Search</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Matches facts against historical Supreme Court rulings with BM25.
-                </p>
-              </div>
+              ))}
             </div>
           </section>
 
