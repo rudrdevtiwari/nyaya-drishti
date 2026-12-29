@@ -28,7 +28,8 @@ import {
   Mail,
   Send,
   Copy,
-  Check
+  Check,
+  Home
 } from "lucide-react";
 
 const DEFAULT_BENCHMARK_FACTS = `The prosecution case is that on the evening of 12th April 1995, the victim was returning home from the village market. The accused persons, armed with iron rods and lathis, intercepted the victim near the culvert. Witnesses PW-2 and PW-3 testified that accused No. 1 struck the victim repeatedly on the head while accused No. 2 held him down. The medical officer PW-4 observed multiple skull fractures and contusions caused by blunt weapons. The defense argued that there was total darkness at the time of the occurrence and identification of the accused was doubtful. However, recovery of the blood-stained iron rod was made pursuant to disclosure statements under Section 27 of the Evidence Act.
@@ -329,28 +330,17 @@ The appellant argues failure of identification and lack of motive...`;
           </div>
 
           {/* Navigation Links */}
-          <nav className="flex items-center gap-1 sm:gap-2">
+          <nav className="flex items-center">
             <button
               onClick={() => setActiveView("landing")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeView === "landing"
-                  ? "bg-slate-100 text-blue-600 font-bold"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                  ? "bg-slate-100 text-slate-900"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
               }`}
             >
-              Overview
-            </button>
-
-            <button
-              onClick={() => setActiveView("workspace")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-                activeView === "workspace"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200"
-              }`}
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Live Case Analyzer
+              <Home className="w-3.5 h-3.5" />
+              <span>Home</span>
             </button>
           </nav>
         </div>
